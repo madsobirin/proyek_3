@@ -45,14 +45,14 @@ export default function AuthLayout({
         animate="show"
         className="w-full max-w-md"
       >
-        <AuthLink linkText={linkText} linkTitle={linkTitle} href={href} />
-
         <motion.div variants={item} className="mb-10">
           <h1 className="text-[36px] font-bold text-neutral-900">{title}</h1>
           <p className="text-neutral-500 mt-2 text-[15px]">{titleText}</p>
         </motion.div>
 
         {children}
+
+        <AuthLink linkText={linkText} linkTitle={linkTitle} href={href} />
       </motion.div>
     </div>
   );

@@ -22,8 +22,7 @@ type LinkType = {
 const AuthLink = ({ linkText, linkTitle, href }: LinkType) => {
   return (
     <div>
-      {/* top link */}
-      <motion.div variants={item} className="flex justify-end text-sm mb-14">
+      <motion.div variants={item} className="flex justify-center text-sm mt-6">
         <span className="text-neutral-500">
           {linkTitle}{" "}
           <Link

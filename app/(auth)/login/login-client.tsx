@@ -142,8 +142,8 @@ export default function LoginClient({ registered }: { registered?: string }) {
   return (
     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
       <AuthLayout
-        title="Welcome Back"
-        titleText="Enter your credentials to access your dashboard."
+        title="Selamat Datang Kembali"
+        titleText="Masuk dengan akun anda untuk mengakses dashboard."
         linkTitle="belum punya akun"
         linkText="Register"
         href="/register"

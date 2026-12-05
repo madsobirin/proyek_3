@@ -127,8 +127,8 @@ export default function RegisterPage() {
   return (
     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
       <AuthLayout
-        title="Start Your Journey"
-        titleText="Create your account to access elite tracking and coaching."
+        title="Buat Akun Baru"
+        titleText="Masukkan data anda untuk membuat akun baru."
         linkTitle="sudah punya akun?"
         linkText="Login"
         href="/login"
