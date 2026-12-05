@@ -75,7 +75,7 @@ function GoogleAuthButton() {
       type="button"
       disabled={isGoogleLoading}
       onClick={() => loginWithGoogle()}
-      className="w-full flex items-center justify-center gap-3 border border-neutral-200 bg-white rounded-xl py-3 hover:bg-gray-100 active:scale-[0.98] transition text-neutral-800 font-medium disabled:opacity-50"
+      className="w-full flex items-center justify-center gap-3 border border-card-border bg-card-dark rounded-xl py-3 hover:bg-secondary active:scale-[0.98] transition text-text-light font-medium disabled:opacity-50"
     >
       <Image src="/search.png" alt="google" width={20} height={20} />
       {isGoogleLoading ? "Connecting..." : "Continue with Google"}
@@ -142,8 +142,8 @@ export default function LoginClient({ registered }: { registered?: string }) {
   return (
     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
       <AuthLayout
-        title="Welcome Back"
-        titleText="Enter your credentials to access your dashboard."
+        title="Selamat Datang Kembali"
+        titleText="Masuk dengan akun anda untuk mengakses dashboard."
         linkTitle="belum punya akun"
         linkText="Register"
         href="/register"
@@ -159,7 +159,7 @@ export default function LoginClient({ registered }: { registered?: string }) {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="email"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Email Address
             </Label>
@@ -168,7 +168,7 @@ export default function LoginClient({ registered }: { registered?: string }) {
               type="email"
               placeholder="name@example.com"
               required
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 bg-white focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={formData.email}
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
@@ -185,7 +185,7 @@ export default function LoginClient({ registered }: { registered?: string }) {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="password"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Password
             </Label>
@@ -195,7 +195,7 @@ export default function LoginClient({ registered }: { registered?: string }) {
                 type={showPassword ? "text" : "password"}
                 placeholder="Enter your password"
                 required
-                className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 bg-white pr-10 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+                className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark pr-10 focus-visible:ring-2 focus-visible:ring-primary text-text-light"
                 value={formData.password}
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
@@ -204,7 +204,7 @@ export default function LoginClient({ registered }: { registered?: string }) {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-light"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
@@ -243,9 +243,9 @@ export default function LoginClient({ registered }: { registered?: string }) {
 
           {/* Divider */}
           <motion.div variants={item} className="flex items-center gap-4 py-4">
-            <div className="h-px bg-neutral-200 flex-1" />
-            <span className="text-sm text-neutral-400">or join with</span>
-            <div className="h-px bg-neutral-200 flex-1" />
+            <div className="h-px bg-card-border flex-1" />
+            <span className="text-sm text-text-muted">or join with</span>
+            <div className="h-px bg-card-border flex-1" />
           </motion.div>
 
           {/* Tombol Google Dinamis */}

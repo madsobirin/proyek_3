@@ -92,25 +92,26 @@ export default function ForgotPasswordClient() {
         >
           <motion.div
             variants={item}
-            className="p-6 bg-white border border-neutral-200 rounded-2xl shadow-sm text-center space-y-4"
+            className="p-6 bg-card-dark border border-card-border rounded-2xl shadow-sm text-center space-y-4"
           >
-            <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto">
               <MailCheck className="w-8 h-8" />
             </div>
 
             <div className="space-y-1">
-              <h3 className="font-semibold text-neutral-800 text-lg">
+              <h3 className="font-semibold text-text-light text-lg">
                 Email Terkirim
               </h3>
-              <p className="text-sm text-neutral-500 leading-relaxed">
+              <p className="text-sm text-text-muted leading-relaxed">
                 Kami telah mengirimkan tautan verifikasi ke{" "}
-                <strong className="text-neutral-700 font-medium">{email}</strong>.
-                Tautan berlaku selama 1 jam.
+                <strong className="text-text-light font-medium">{email}</strong>
+                . Tautan berlaku selama 1 jam.
               </p>
             </div>
 
-            <p className="text-xs text-neutral-400">
-              Tidak menerima email? Cek folder spam atau coba kirim ulang setelah beberapa saat.
+            <p className="text-xs text-text-muted">
+              Tidak menerima email? Cek folder spam atau coba kirim ulang
+              setelah beberapa saat.
             </p>
           </motion.div>
 
@@ -119,7 +120,7 @@ export default function ForgotPasswordClient() {
               type="button"
               disabled={isLoading}
               onClick={() => setIsSubmitted(false)}
-              className="w-full flex items-center justify-center gap-2 border border-neutral-200 bg-white rounded-xl py-3 hover:bg-gray-50 active:scale-[0.98] transition text-neutral-700 font-medium text-sm"
+              className="w-full flex items-center justify-center gap-2 border border-card-border bg-card-dark rounded-xl py-3 hover:bg-secondary active:scale-[0.98] transition text-text-light font-medium text-sm"
             >
               <RefreshCw className="w-4 h-4" />
               Kirim ulang atau ganti email
@@ -127,7 +128,7 @@ export default function ForgotPasswordClient() {
 
             <Link
               href="/login"
-              className="w-full flex items-center justify-center gap-2 py-3 text-emerald-600 hover:text-emerald-700 font-semibold text-sm transition"
+              className="w-full flex items-center justify-center gap-2 py-3 text-primary hover:text-primary-hover font-semibold text-sm transition"
             >
               <ArrowLeft className="w-4 h-4" />
               Kembali ke Halaman Login
@@ -145,7 +146,7 @@ export default function ForgotPasswordClient() {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="email"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Alamat Email Terdaftar
             </Label>
@@ -154,7 +155,7 @@ export default function ForgotPasswordClient() {
               type="email"
               placeholder="name@example.com"
               required
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 bg-white focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -177,7 +178,9 @@ export default function ForgotPasswordClient() {
 
           <motion.div variants={item}>
             <SubmitButton
-              titleButton={isLoading ? "Mengirim Tautan..." : "Kirim Link Reset"}
+              titleButton={
+                isLoading ? "Mengirim Tautan..." : "Kirim Link Reset"
+              }
               isLoading={isLoading}
             />
           </motion.div>
@@ -185,7 +188,7 @@ export default function ForgotPasswordClient() {
           <motion.div variants={item} className="pt-2 text-center">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 text-sm text-neutral-500 hover:text-neutral-800 transition font-medium"
+              className="inline-flex items-center gap-2 text-sm text-text-muted hover:text-text-light transition font-medium"
             >
               <ArrowLeft className="w-4 h-4" />
               Batal dan kembali ke Login

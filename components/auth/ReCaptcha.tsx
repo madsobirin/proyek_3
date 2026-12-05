@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useImperativeHandle, forwardRef } from "react";
+import { useTheme } from "next-themes";
 
 export interface ReCaptchaRef {
   reset: () => void;
@@ -36,7 +37,9 @@ declare global {
 }
 
 export const ReCaptcha = forwardRef<ReCaptchaRef, ReCaptchaProps>(
-  ({ onVerify, onExpire, onError, theme = "light", className = "" }, ref) => {
+  ({ onVerify, onExpire, onError, theme, className = "" }, ref) => {
+    const { resolvedTheme } = useTheme();
+    const captchaTheme = theme ?? (resolvedTheme === "dark" ? "dark" : "light");
     const containerRef = useRef<HTMLDivElement>(null);
     const widgetIdRef = useRef<number | null>(null);
     const callbacksRef = useRef({ onVerify, onExpire, onError });
@@ -75,7 +78,8 @@ export const ReCaptcha = forwardRef<ReCaptchaRef, ReCaptchaProps>(
     useEffect(() => {
       const key = siteKey;
 
-      if (!key || !containerRef.current) return;
+      const container = containerRef.current;
+      if (!key || !container) return;
 
       let isMounted = true;
       let interval: ReturnType<typeof setInterval> | undefined;
@@ -99,7 +103,7 @@ export const ReCaptcha = forwardRef<ReCaptchaRef, ReCaptchaProps>(
 
           const id = window.grecaptcha.render(target, {
             sitekey: key as string,
-            theme,
+            theme: captchaTheme,
 
             callback: (token: string) => {
               if (isMounted) {
@@ -194,11 +198,9 @@ export const ReCaptcha = forwardRef<ReCaptchaRef, ReCaptchaProps>(
           widgetIdRef.current = null;
         }
 
-        if (containerRef.current) {
-          containerRef.current.innerHTML = "";
-        }
+        container.innerHTML = "";
       };
-    }, [siteKey, theme]);
+    }, [siteKey, captchaTheme]);
 
     if (!siteKey) {
       if (process.env.NODE_ENV === "development") {
@@ -215,7 +217,7 @@ export const ReCaptcha = forwardRef<ReCaptchaRef, ReCaptchaProps>(
 
     return (
       <div className={`flex justify-center my-2 ${className}`}>
-        <div ref={containerRef} className="min-h-[78px]" />
+        <div ref={containerRef} className="min-h-19.5" />
       </div>
     );
   },

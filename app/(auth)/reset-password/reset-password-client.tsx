@@ -5,7 +5,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Eye, EyeOff, AlertCircle, CheckCircle2, ArrowLeft } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  AlertCircle,
+  CheckCircle2,
+  ArrowLeft,
+} from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import AuthLayout from "@/components/auth/authLayout";
 import SubmitButton from "@/components/auth/ui/button";
@@ -61,17 +67,18 @@ export default function ResetPasswordClient({ token }: Props) {
         >
           <motion.div
             variants={item}
-            className="p-6 bg-red-50 border border-red-200 rounded-2xl text-center space-y-4"
+            className="p-6 bg-red-500/10 border border-red-500/30 rounded-2xl text-center space-y-4"
           >
-            <div className="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center mx-auto">
               <AlertCircle className="w-8 h-8" />
             </div>
             <div className="space-y-1">
-              <h3 className="font-semibold text-red-900 text-base">
+              <h3 className="font-semibold text-text-light text-base">
                 Token Reset Diperlukan
               </h3>
-              <p className="text-sm text-red-600">
-                Silakan buka tautan dari email Anda atau ajukan permintaan reset baru.
+              <p className="text-sm text-red-400">
+                Silakan buka tautan dari email Anda atau ajukan permintaan reset
+                baru.
               </p>
             </div>
           </motion.div>
@@ -119,14 +126,12 @@ export default function ResetPasswordClient({ token }: Props) {
         if (result.errors) {
           setErrors(result.errors);
         } else {
-          toast.error(
-            result.message || "Gagal mengatur ulang kata sandi.",
-          );
+          toast.error(result.message || "Gagal mengatur ulang kata sandi.");
         }
       } else {
         toast.success(
           result.message || "Kata sandi berhasil diperbarui! Silakan masuk.",
-          { duration: 3000 }
+          { duration: 3000 },
         );
         router.push("/login");
       }
@@ -161,7 +166,7 @@ export default function ResetPasswordClient({ token }: Props) {
         <motion.div variants={item} className="-mt-4">
           <Link
             href="/forgot-password"
-            className="inline-flex items-center gap-1.5 text-xs text-neutral-500 hover:text-emerald-600 transition font-medium group"
+            className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-primary transition font-medium group"
           >
             <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform" />
             Kembali ke Lupa Kata Sandi
@@ -172,7 +177,7 @@ export default function ResetPasswordClient({ token }: Props) {
         <motion.div variants={item} className="space-y-2">
           <Label
             htmlFor="password"
-            className="text-sm font-medium text-neutral-700"
+            className="text-sm font-medium text-text-light"
           >
             Kata Sandi Baru
           </Label>
@@ -182,7 +187,7 @@ export default function ResetPasswordClient({ token }: Props) {
               type={showPassword ? "text" : "password"}
               placeholder="Minimal 8 karakter"
               required
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 bg-white pr-10 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark pr-10 focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={formData.password}
               onChange={(e) =>
                 setFormData({ ...formData, password: e.target.value })
@@ -191,7 +196,7 @@ export default function ResetPasswordClient({ token }: Props) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-light"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
@@ -207,11 +212,13 @@ export default function ResetPasswordClient({ token }: Props) {
             <div className="flex items-center gap-1.5 text-xs">
               <CheckCircle2
                 className={`w-3.5 h-3.5 ${
-                  hasMinLength ? "text-emerald-500" : "text-neutral-300"
+                  hasMinLength ? "text-primary" : "text-text-muted"
                 }`}
               />
               <span
-                className={hasMinLength ? "text-emerald-700 font-medium" : "text-neutral-400"}
+                className={
+                  hasMinLength ? "text-primary font-medium" : "text-text-muted"
+                }
               >
                 Minimal 8 karakter
               </span>
@@ -219,14 +226,14 @@ export default function ResetPasswordClient({ token }: Props) {
             <div className="flex items-center gap-1.5 text-xs">
               <CheckCircle2
                 className={`w-3.5 h-3.5 ${
-                  hasLetter && hasNumber ? "text-emerald-500" : "text-neutral-300"
+                  hasLetter && hasNumber ? "text-primary" : "text-text-muted"
                 }`}
               />
               <span
                 className={
                   hasLetter && hasNumber
-                    ? "text-emerald-700 font-medium"
-                    : "text-neutral-400"
+                    ? "text-primary font-medium"
+                    : "text-text-muted"
                 }
               >
                 Kombinasi huruf & angka
@@ -239,7 +246,7 @@ export default function ResetPasswordClient({ token }: Props) {
         <motion.div variants={item} className="space-y-2">
           <Label
             htmlFor="confirmPassword"
-            className="text-sm font-medium text-neutral-700"
+            className="text-sm font-medium text-text-light"
           >
             Konfirmasi Kata Sandi Baru
           </Label>
@@ -249,7 +256,7 @@ export default function ResetPasswordClient({ token }: Props) {
               type={showConfirmPassword ? "text" : "password"}
               placeholder="Ketik ulang kata sandi baru"
               required
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 bg-white pr-10 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark pr-10 focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={formData.confirmPassword}
               onChange={(e) =>
                 setFormData({ ...formData, confirmPassword: e.target.value })
@@ -258,7 +265,7 @@ export default function ResetPasswordClient({ token }: Props) {
             <button
               type="button"
               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-light"
             >
               {showConfirmPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
@@ -278,16 +285,22 @@ export default function ResetPasswordClient({ token }: Props) {
           />
         </motion.div>
 
-        <motion.div variants={item} className="pt-2 flex flex-col items-center gap-2 text-center">
+        <motion.div
+          variants={item}
+          className="pt-2 flex flex-col items-center gap-2 text-center"
+        >
           <Link
             href="/forgot-password"
-            className="text-xs text-neutral-500 hover:text-emerald-600 transition font-medium"
+            className="text-xs text-text-muted hover:text-primary transition font-medium"
           >
-            Tautan kedaluwarsa? <span className="text-emerald-600 font-semibold underline">Kirim ulang permintaan</span>
+            Tautan kedaluwarsa?{" "}
+            <span className="text-emerald-600 font-semibold underline">
+              Kirim ulang permintaan
+            </span>
           </Link>
           <Link
             href="/login"
-            className="text-xs text-neutral-400 hover:text-neutral-700 transition"
+            className="text-xs text-text-muted hover:text-text-light transition"
           >
             Batal dan kembali ke Login
           </Link>

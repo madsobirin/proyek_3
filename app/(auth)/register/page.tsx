@@ -69,7 +69,7 @@ function GoogleAuthButton() {
       type="button"
       disabled={isGoogleLoading}
       onClick={() => registerWithGoogle()}
-      className="w-full flex items-center justify-center gap-3 border border-neutral-200 bg-white rounded-xl py-3 hover:bg-gray-100 active:scale-[0.98] transition text-neutral-800 font-medium disabled:opacity-50"
+      className="w-full flex items-center justify-center gap-3 border border-card-border bg-card-dark rounded-xl py-3 hover:bg-secondary active:scale-[0.98] transition text-text-light font-medium disabled:opacity-50"
     >
       <Image src="/search.png" alt="google" width={20} height={20} />
       {isGoogleLoading ? "Creating Account..." : "Continue with Google"}
@@ -127,8 +127,8 @@ export default function RegisterPage() {
   return (
     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID!}>
       <AuthLayout
-        title="Start Your Journey"
-        titleText="Create your account to access elite tracking and coaching."
+        title="Buat Akun Baru"
+        titleText="Masukkan data anda untuk membuat akun baru."
         linkTitle="sudah punya akun?"
         linkText="Login"
         href="/login"
@@ -144,14 +144,14 @@ export default function RegisterPage() {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="name"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Full Name
             </Label>
             <Input
               id="name"
               placeholder="Enter your full name"
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -166,7 +166,7 @@ export default function RegisterPage() {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="email"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Email Address
             </Label>
@@ -174,7 +174,7 @@ export default function RegisterPage() {
               id="email"
               type="email"
               placeholder="name@example.com"
-              className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+              className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark focus-visible:ring-2 focus-visible:ring-primary text-text-light"
               value={formData.email}
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
@@ -189,7 +189,7 @@ export default function RegisterPage() {
           <motion.div variants={item} className="space-y-2">
             <Label
               htmlFor="password"
-              className="text-sm font-medium text-neutral-700"
+              className="text-sm font-medium text-text-light"
             >
               Password
             </Label>
@@ -198,7 +198,7 @@ export default function RegisterPage() {
                 id="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="Create a secure password"
-                className="placeholder:text-neutral-500 h-12 rounded-xl border border-neutral-200 pr-10 focus-visible:ring-2 focus-visible:ring-emerald-500 text-neutral-700"
+                className="placeholder:text-text-muted h-12 rounded-xl border border-card-border bg-card-dark pr-10 focus-visible:ring-2 focus-visible:ring-primary text-text-light"
                 value={formData.password}
                 onChange={(e) =>
                   setFormData({ ...formData, password: e.target.value })
@@ -207,7 +207,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-light"
               >
                 {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
               </button>
@@ -236,9 +236,9 @@ export default function RegisterPage() {
 
           {/* Divider */}
           <motion.div variants={item} className="flex items-center gap-4 py-4">
-            <div className="h-px bg-neutral-200 flex-1" />
-            <span className="text-sm text-neutral-400">or join with</span>
-            <div className="h-px bg-neutral-200 flex-1" />
+            <div className="h-px bg-card-border flex-1" />
+            <span className="text-sm text-text-muted">or join with</span>
+            <div className="h-px bg-card-border flex-1" />
           </motion.div>
 
           {/* Google Button */}
