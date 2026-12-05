@@ -1,12 +1,21 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@/generated/prisma/client";
+import { getAuthUser } from "@/lib/auth";
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const auth = await getAuthUser(request);
+    if (!auth) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+    if (auth.role !== "admin") {
+      return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+    }
+
     const { id: idParam } = await params;
     const id = parseInt(idParam);
 
@@ -16,13 +25,19 @@ export async function PATCH(
 
     const currentAccount = await prisma.account.findUnique({
       where: { id },
-      select: { is_active: true },
+      select: { is_active: true, role: true },
     });
 
     if (!currentAccount) {
       return NextResponse.json(
         { message: "Akun tidak ditemukan" },
         { status: 404 },
+      );
+    }
+    if (currentAccount.role !== "user") {
+      return NextResponse.json(
+        { message: "Status hanya dapat diubah untuk akun user" },
+        { status: 403 },
       );
     }
 
@@ -49,11 +64,37 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const auth = await getAuthUser(request);
+    if (!auth) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+    if (auth.role !== "admin") {
+      return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+    }
+
     const { id: idParam } = await params;
     const id = parseInt(idParam);
 
     if (isNaN(id)) {
       return NextResponse.json({ message: "ID tidak valid" }, { status: 400 });
+    }
+
+    const account = await prisma.account.findUnique({
+      where: { id },
+      select: { role: true },
+    });
+
+    if (!account) {
+      return NextResponse.json(
+        { message: "Akun tidak ditemukan" },
+        { status: 404 },
+      );
+    }
+    if (account.role !== "user") {
+      return NextResponse.json(
+        { message: "Akun admin tidak dapat dihapus dari sini" },
+        { status: 403 },
+      );
     }
 
     await prisma.account.delete({
