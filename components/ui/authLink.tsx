@@ -23,11 +23,11 @@ const AuthLink = ({ linkText, linkTitle, href }: LinkType) => {
   return (
     <div>
       <motion.div variants={item} className="flex justify-center text-sm mt-6">
-        <span className="text-neutral-500">
+        <span className="text-text-muted">
           {linkTitle}{" "}
           <Link
             href={href}
-            className="text-emerald-500 font-semibold hover:underline"
+            className="text-primary font-semibold hover:underline"
           >
             {linkText}
           </Link>
