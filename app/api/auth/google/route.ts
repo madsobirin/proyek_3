@@ -77,6 +77,7 @@ export async function POST(request: Request) {
         name: true,
         role: true,
         google_id: true,
+        is_active: true,
       },
     });
 
@@ -91,6 +92,11 @@ export async function POST(request: Request) {
           is_active: true,
         },
       });
+    } else if (!user.is_active) {
+      return NextResponse.json(
+        { message: "Email atau password salah." },
+        { status: 401 },
+      );
     } else if (!user.google_id) {
       user = await prisma.account.update({
         where: { id: user.id },

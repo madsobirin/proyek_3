@@ -38,10 +38,11 @@ export async function POST(request: Request) {
         email: true,
         password: true,
         role: true,
+        is_active: true,
       },
     });
 
-    if (!user || !user.password) {
+    if (!user || !user.password || !user.is_active) {
       return NextResponse.json(
         { message: "Email atau password salah." },
         { status: 401 },

@@ -1,5 +1,6 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { prisma } from "@/lib/prisma";
 
 const secret = new TextEncoder().encode(process.env.JWT_SECRET!);
 
@@ -28,7 +29,14 @@ export async function getAuthUser(
     if (!token) return null;
 
     const { payload } = await jwtVerify(token, secret);
-    return payload as unknown as JWTPayload;
+    const auth = payload as unknown as JWTPayload;
+    const account = await prisma.account.findUnique({
+      where: { id: auth.userId },
+      select: { is_active: true },
+    });
+
+    if (!account?.is_active) return null;
+    return auth;
   } catch {
     return null;
   }

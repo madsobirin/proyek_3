@@ -92,6 +92,18 @@ export default function PenggunaPage() {
 
   // Toggle status
   const handleToggleStatus = async (id: number) => {
+    const account = accounts.find((item) => item.id === id);
+    if (!account) return;
+
+    if (
+      account.is_active &&
+      !window.confirm(
+        `Nonaktifkan akun ${account.name || account.email}? User tidak bisa login setelah ini.`,
+      )
+    ) {
+      return;
+    }
+
     setTogglingId(id);
     try {
       const res = await fetch(`/api/accounts/${id}`, { method: "PATCH" });
