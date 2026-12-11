@@ -2,20 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
-  Apple,
   ArrowRight,
   CalendarDays,
   Camera,
-  Check,
+  Download,
   Flame,
   Loader2,
-  LockKeyhole,
   PackageOpen,
-  Play,
   ScanLine,
-  Smartphone,
   Trash2,
 } from "lucide-react";
 
@@ -35,10 +31,8 @@ type ScanMakanan = {
 
 type AuthState = "checking" | "guest" | "authenticated";
 
-const mobileAppUrl = process.env.NEXT_PUBLIC_FITLIFE_MOBILE_APP_URL;
-const androidAppUrl =
-  process.env.NEXT_PUBLIC_FITLIFE_ANDROID_URL ?? mobileAppUrl;
-const iosAppUrl = process.env.NEXT_PUBLIC_FITLIFE_IOS_URL ?? mobileAppUrl;
+const FITLIFE_APK_URL =
+  "https://github.com/madsobirin/proyek_3_mobile/releases/latest/download/app-release.apk";
 
 function formatNutrition(value: number | null, unit = "g") {
   if (value === null) return "—";
@@ -181,162 +175,56 @@ function GuestState() {
       aria-label="Akses Riwayat Scan"
       className="mx-auto mb-16 max-w-4xl px-4 sm:px-6"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-card-border bg-card-dark p-6 shadow-2xl shadow-primary/5 transition-all duration-300 sm:p-9">
-        <div className="pointer-events-none absolute -left-24 -top-24 size-64 rounded-full bg-primary/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -right-24 size-64 rounded-full bg-primary/10 blur-3xl" />
-        <div className="relative z-10 grid grid-cols-1 gap-8 divide-y divide-primary/15 md:grid-cols-2 md:gap-12 md:divide-x md:divide-y-0">
-          <div className="flex flex-col justify-between pt-2 md:pr-6 md:pt-0">
-            <div>
-              <div className="mb-6 flex size-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-primary shadow-lg shadow-primary/10">
-                <LockKeyhole size={24} />
-              </div>
-              <h2 className="text-2xl font-black leading-snug tracking-tight text-text-light">
-                Masuk untuk melihat
-                <br />
-                riwayat scan Anda
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-text-muted">
-                Riwayat scan tersimpan aman di cloud FitLife. Masuk atau daftar
-                untuk melihat detail kalori, gula, lemak, dan informasi gizi
-                produk Anda.
-              </p>
-              <ul className="mt-4 space-y-2 text-xs text-text-muted">
-                <GuestFeature>
-                  Sinkron otomatis dari aplikasi mobile FitLife
-                </GuestFeature>
-                <GuestFeature>Riwayat tersimpan aman di akun Anda</GuestFeature>
-              </ul>
-            </div>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/login"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-black tracking-wide text-primary-foreground shadow-lg shadow-primary/15 transition-all hover:bg-primary-hover active:scale-95"
-              >
-                <span>Masuk Sekarang</span>
-                <ArrowRight
-                  size={16}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center rounded-xl border border-primary/25 bg-background-dark/60 px-5 py-3 text-sm font-semibold text-text-light transition hover:border-primary/50 hover:text-primary"
-              >
-                Daftar Akun Baru
-              </Link>
-            </div>
+      <div className="mx-auto max-w-[44rem] rounded-[1.25rem] border border-card-border bg-card-dark p-6 sm:p-10">
+        <div className="flex flex-col items-start gap-3">
+          <h2 className="text-balance text-2xl font-bold leading-tight tracking-[-0.025em] text-text-light">
+            Riwayat scan tersimpan di akun Anda
+          </h2>
+          <p className="max-w-[52ch] text-[0.9375rem] leading-[1.65] text-text-muted">
+            Masuk untuk melihat kembali kalori, gula, lemak, dan detail gizi
+            setiap produk yang sudah Anda scan dari ponsel.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 rounded-[0.625rem] bg-primary px-[1.375rem] py-[0.6875rem] text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span>Masuk</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/register"
+              className="inline-flex items-center rounded-[0.625rem] border border-card-border px-5 py-[0.6875rem] text-sm font-medium text-text-light transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Daftar akun
+            </Link>
           </div>
+        </div>
 
-          <div className="flex flex-col justify-between pt-8 md:pl-6 md:pt-0">
-            <div className="mb-6 flex size-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary">
-              <Smartphone size={24} />
-            </div>
-            <h2 className="text-2xl font-black leading-snug tracking-tight text-text-light">
-              Belum punya aplikasinya?
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-text-muted">
-              Scan barcode kemasan makanan dilakukan langsung lewat kamera
-              ponsel Anda. Dapatkan informasi gizi produk secara instan.
+        <hr className="my-8 border-0 border-t border-card-border" />
+
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <div className="flex max-w-[38ch] flex-col gap-1">
+            <h3 className="text-[0.9375rem] font-semibold text-text-light">
+              Belum punya aplikasi FitLife?
+            </h3>
+            <p className="text-[0.8125rem] leading-normal text-text-muted">
+              Scan barcode kemasan makanan lewat kamera ponsel Android dan
+              simpan riwayatnya otomatis.
             </p>
-            <div className="mt-5 space-y-3 rounded-2xl border border-primary/15 bg-background-dark/50 p-4">
-              <MobileStep number="1">
-                <strong>Unduh aplikasi FitLife</strong> gratis di ponsel Anda.
-              </MobileStep>
-              <MobileStep number="2">
-                <strong>Arahkan kamera ke barcode</strong> camilan, minuman,
-                atau bahan masakan.
-              </MobileStep>
-              <MobileStep number="3">
-                <strong>Informasi gizi muncul</strong> dan riwayat otomatis
-                tampil di halaman ini setelah disimpan.
-              </MobileStep>
-            </div>
           </div>
-
-          <div className="border-t border-primary/10 pt-4 md:col-span-2">
-            <span className="mb-3 block text-[11px] font-semibold uppercase tracking-wider text-primary/80">
-              Unduh Gratis Aplikasi FitLife
-            </span>
-            <div className="flex flex-wrap gap-2.5">
-              <StoreButton
-                href={androidAppUrl}
-                platform="Google Play"
-                icon={<Play size={20} />}
-              />
-              <StoreButton
-                href={iosAppUrl}
-                platform="App Store"
-                icon={<Apple size={20} />}
-              />
-            </div>
-          </div>
+          <a
+            href={FITLIFE_APK_URL}
+            download
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-[0.625rem] border border-card-border bg-background-dark px-[1.125rem] py-[0.625rem] text-[0.8125rem] font-semibold text-text-light transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Download size={15} aria-hidden="true" />
+            <span>Unduh APK Android</span>
+          </a>
         </div>
       </div>
     </section>
-  );
-}
-
-function GuestFeature({ children }: { children: ReactNode }) {
-  return (
-    <li className="flex items-center gap-2">
-      <Check size={15} className="shrink-0 text-primary" />
-      <span>{children}</span>
-    </li>
-  );
-}
-
-function MobileStep({
-  number,
-  children,
-}: {
-  number: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex items-start gap-3 text-xs leading-relaxed text-text-muted">
-      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-primary/20 text-xs font-bold text-primary">
-        {number}
-      </span>
-      <p>{children}</p>
-    </div>
-  );
-}
-
-function StoreButton({
-  href,
-  platform,
-  icon,
-}: {
-  href: string | undefined;
-  platform: string;
-  icon: ReactNode;
-}) {
-  const contents = (
-    <>
-      <span className="text-primary transition-transform group-hover:scale-110">
-        {icon}
-      </span>
-      <span>
-        <span className="block text-[9px] uppercase leading-none text-text-muted">
-          {href ? "Tersedia di" : "Segera hadir di"}
-        </span>
-        <span className="text-xs font-bold leading-tight text-text-light">
-          {platform}
-        </span>
-      </span>
-    </>
-  );
-  const className =
-    "group inline-flex items-center gap-2.5 rounded-xl border border-primary/20 bg-background-dark/90 px-4 py-2.5 text-left transition hover:border-primary/40 hover:bg-background-dark";
-
-  return href ? (
-    <a href={href} target="_blank" rel="noreferrer" className={className}>
-      {contents}
-    </a>
-  ) : (
-    <span className={`${className} cursor-not-allowed opacity-65`}>
-      {contents}
-    </span>
   );
 }
 
