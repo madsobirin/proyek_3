@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import {
   Menu,
   ShieldCheck,
@@ -34,12 +34,26 @@ export default function Navbar({ onMenuClick }: NavbarProps) {
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setUser(d.user))
-      .catch(() => null);
+  const fetchUser = useCallback(async () => {
+    try {
+      const res = await fetch("/api/auth/me");
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data.user);
+      } else {
+        setUser(null);
+      }
+    } catch {
+      setUser(null);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchUser();
+
+    window.addEventListener("profile:updated", fetchUser);
+    return () => window.removeEventListener("profile:updated", fetchUser);
+  }, [fetchUser]);
 
   // Tutup dropdown klik luar
   useEffect(() => {

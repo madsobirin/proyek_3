@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import {
   Search,
   BookOpen,
