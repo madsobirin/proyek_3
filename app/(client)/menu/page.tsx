@@ -450,20 +450,6 @@ export default function MenuSehatPage() {
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-card-dark/80 via-card-dark/10 to-transparent" />
 
-                        {/* Wishlist button */}
-                        <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-background-dark/60 backdrop-blur-sm border border-card-border flex items-center justify-center text-text-muted hover:text-primary hover:border-primary/50 transition-all">
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                          >
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                          </svg>
-                        </button>
-
                         {/* Premium badge */}
                         <span className="absolute bottom-3 right-3 bg-primary text-background-dark text-[10px] font-black px-2.5 py-0.5 rounded-full tracking-wider">
                           PREMIUM
