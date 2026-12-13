@@ -279,6 +279,72 @@
       "biaya_per_porsi": 20000,
       "dibaca": 141,
       "gambar": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Nasi Telur Dadar Bayam Anak Kost",
+      "slug": "nasi-telur-dadar-bayam-anak-kost",
+      "deskripsi": "Menu hemat anak kost yang cepat dibuat dengan teflon atau rice cooker: telur dadar isi bayam dan daun bawang disajikan bersama nasi hangat.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 390 kkal | Protein: 17 g | Karbohidrat: 48 g | Lemak: 14 g | Serat: 3 g\n\nBahan-bahan:\n- 120 g nasi putih atau nasi merah matang\n- 2 butir telur ayam\n- 40 g daun bayam iris kasar, 1 batang daun bawang\n- 1 sdt minyak untuk menumis, lada dan garam secukupnya\n\nCara Membuat:\n1. Kocok telur bersama irisan bayam, daun bawang, lada, dan sedikit garam.\n2. Dadar di teflon atau panci rice cooker dengan sedikit minyak hingga matang kedua sisi.\n3. Sajikan hangat di atas nasi.",
+      "kalori": 390,
+      "target_status": "Normal",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 9000,
+      "dibaca": 215,
+      "gambar": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Nasi Goreng Merah Telur & Sayur",
+      "slug": "nasi-goreng-merah-telur-sayur",
+      "deskripsi": "Nasi goreng anak kost versi lebih sehat memakai nasi merah, orak-arik telur, wortel, sawi hijau, dan sedikit kecap manis.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 430 kkal | Protein: 16 g | Karbohidrat: 56 g | Lemak: 14 g | Serat: 5 g\n\nBahan-bahan:\n- 150 g nasi merah dingin\n- 1 butir telur ayam, 40 g wortel potong dadu kecil, 50 g sawi hijau\n- 2 siung bawang putih cincang, 1 sdt kecap manis, 1 sdt minyak goreng\n\nCara Membuat:\n1. Tumis bawang putih, buat orak-arik telur lalu masukkan wortel.\n2. Masukkan nasi merah, sawi, dan kecap manis, aduk rata dengan api besar selama 3 menit.",
+      "kalori": 430,
+      "target_status": "Kurus",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 12000,
+      "dibaca": 198,
+      "gambar": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Tumis Kangkung Tahu Hemat",
+      "slug": "tumis-kangkung-tahu-hemat",
+      "deskripsi": "Lauk praktis dan murah meriah untuk anak kost: kangkung segar ditumis cepat dengan tahu putih, bawang putih, dan cabai.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 175 kkal | Protein: 12 g | Karbohidrat: 12 g | Lemak: 9 g | Serat: 4 g\n\nBahan-bahan:\n- 1 ikat kangkung, siangi\n- 100 g tahu putih potong dadu\n- 2 siung bawang putih iris, 2 cabai rawit, 1 sdt saus tiram, 1 sdt minyak\n\nCara Membuat:\n1. Tumis bawang putih dan cabai hingga harum, masukkan tahu hingga bagian luar berkulit.\n2. Masukkan kangkung, saus tiram, dan 2 sdm air, aduk cepat 2 menit lalu angkat.",
+      "kalori": 175,
+      "target_status": "Obesitas",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 8000,
+      "dibaca": 184,
+      "gambar": "https://images.unsplash.com/photo-1546069901-d5bfd2cbfb1f?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Tempe Orek Buncis Anak Kost",
+      "slug": "tempe-orek-buncis-anak-kost",
+      "deskripsi": "Tempe orek tidak berminyak dipadukan dengan buncis renyah sebagai sumber protein nabati murah dan tahan seharian di kost.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 260 kkal | Protein: 17 g | Karbohidrat: 24 g | Lemak: 11 g | Serat: 6 g\n\nBahan-bahan:\n- 120 g tempe potong dadu kecil\n- 80 g buncis potong serong\n- 2 siung bawang merah, 2 siung bawang putih, 1 sdt kecap manis, 1 sdt minyak\n\nCara Membuat:\n1. Tumis bawang merah dan bawang putih dengan sedikit minyak.\n2. Masukkan tempe dan buncis, beri kecap manis serta sedikit air, masak hingga bumbu meresap.",
+      "kalori": 260,
+      "target_status": "Berlebih",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 9000,
+      "dibaca": 171,
+      "gambar": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Bubur Oatmeal Ayam Suwir Kost",
+      "slug": "bubur-oatmeal-ayam-suwir-kost",
+      "deskripsi": "Alternatif bubur ayam praktis cukup pakai air panas atau rice cooker: oatmeal gurih dengan suwiran dada ayam, telur rebus, dan daun bawang.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 310 kkal | Protein: 23 g | Karbohidrat: 34 g | Lemak: 8 g | Serat: 5 g\n\nBahan-bahan:\n- 45 g rolled oats\n- 60 g dada ayam rebus suwir, 1 butir telur rebus\n- 200 ml kaldu ayam hangat, daun bawang iris, lada dan sedikit kecap asin\n\nCara Membuat:\n1. Seduh atau masak oat dengan kaldu ayam hangat selama 3–4 menit hingga menjadi bubur.\n2. Beri topping ayam suwir, telur rebus, daun bawang, lada, dan kecap asin.",
+      "kalori": 310,
+      "target_status": "Normal",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 14000,
+      "dibaca": 162,
+      "gambar": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Tahu Kukus Telur Kecap",
+      "slug": "tahu-kukus-telur-kecap",
+      "deskripsi": "Menu kukus hemat tanpa minyak goreng yang bisa dimasak di atas penanak nasi: tahu sutra lembut dengan telur orak-arik dan siraman kecap bawang.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 215 kkal | Protein: 18 g | Karbohidrat: 10 g | Lemak: 11 g | Serat: 2 g\n\nBahan-bahan:\n- 150 g tahu putih atau tahu sutra potong kotak\n- 1 butir telur ayam\n- 1 batang daun bawang iris, 1 sdt kecap asin, 1 sdt kecap manis, bawang putih goreng\n\nCara Membuat:\n1. Tata tahu di mangkuk tahan panas, tuang kocokan telur dan daun bawang.\n2. Kukus di panci atau rice cooker selama 12 menit.\n3. Siram campuran kecap asin dan kecap manis sebelum disantap.",
+      "kalori": 215,
+      "target_status": "Berlebih",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 10000,
+      "dibaca": 153,
+      "gambar": "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=800&auto=format&fit=crop&q=80"
     }
   ],
   "artikels": [

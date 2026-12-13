@@ -10,8 +10,6 @@ import {
   Clock,
   Shield,
   Loader2,
-  Share2,
-  Heart,
   TrendingUp,
   ChevronRight,
   Wallet,
@@ -67,8 +65,6 @@ export default function MenuDetailPage() {
   const [related, setRelated] = useState<Menu[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const [liked, setLiked] = useState(false);
-  const [shared, setShared] = useState(false);
 
   const fetchMenu = useCallback(async () => {
     try {
@@ -110,16 +106,6 @@ export default function MenuDetailPage() {
   useEffect(() => {
     fetchMenu();
   }, [fetchMenu]);
-
-  const handleShare = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setShared(true);
-      setTimeout(() => setShared(false), 2000);
-    } catch {
-      /* silent */
-    }
-  };
 
   if (loading) {
     return (
@@ -263,39 +249,7 @@ export default function MenuDetailPage() {
             <div className="h-px bg-card-border mb-6" />
 
             {/* Action bar */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-text-muted text-sm font-semibold">
-                  Bagikan:
-                </span>
-
-                {/* Share */}
-                <button
-                  onClick={handleShare}
-                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
-                    shared
-                      ? "bg-primary/20 border-primary/40 text-primary"
-                      : "bg-background-base border-card-border text-text-muted hover:border-primary/40 hover:text-primary"
-                  }`}
-                  title={shared ? "Link disalin!" : "Bagikan"}
-                >
-                  <Share2 size={15} />
-                </button>
-
-                {/* Like */}
-                <button
-                  onClick={() => setLiked((p) => !p)}
-                  className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all ${
-                    liked
-                      ? "bg-red-500/20 border-red-500/40 text-red-400"
-                      : "bg-background-base border-card-border text-text-muted hover:border-red-400/40 hover:text-red-400"
-                  }`}
-                  title={liked ? "Hapus dari favorit" : "Tambah ke favorit"}
-                >
-                  <Heart size={15} className={liked ? "fill-red-400" : ""} />
-                </button>
-              </div>
-
+            <div className="flex items-center justify-end">
               {/* BMI CTA */}
               <Link
                 href="/kalkulator"
