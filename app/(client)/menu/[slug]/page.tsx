@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback} from "react";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import Link from "next/link";
 import {
   ArrowLeft,

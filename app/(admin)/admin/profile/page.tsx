@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import LayoutAdmin from "@/components/admin/LayoutAdmin";
 import Image from "next/image";
+import { toast } from "sonner";
 import {
   User,
   Mail,
@@ -22,6 +23,8 @@ import {
   KeyRound,
   Weight,
   Ruler,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 type ProfileData = {
@@ -139,6 +142,11 @@ export default function AdminProfilePage() {
     new: "",
     confirm: "",
   });
+  const [showPasswords, setShowPasswords] = useState({
+    current: false,
+    new: false,
+    confirm: false,
+  });
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [passwordSuccess, setPasswordSuccess] = useState(false);
@@ -203,6 +211,7 @@ export default function AdminProfilePage() {
         setUploadPreview(null);
         setUploadFile(null);
         if (fileInputRef.current) fileInputRef.current.value = "";
+        window.dispatchEvent(new CustomEvent("profile:updated"));
       } else {
         setUploadError(data.message || "Gagal upload");
       }
@@ -243,6 +252,7 @@ export default function AdminProfilePage() {
         setEditingField(null);
         setSaveSuccess(key);
         setTimeout(() => setSaveSuccess(null), 2000);
+        window.dispatchEvent(new CustomEvent("profile:updated"));
       } else {
         setFieldError(data.message || "Gagal menyimpan");
       }
@@ -256,39 +266,69 @@ export default function AdminProfilePage() {
   // ── Password ──
   const handlePasswordChange = async () => {
     setPasswordError(null);
+    const isChangingExisting = Boolean(profile?.hasPassword);
+    if (isChangingExisting && !passwordForm.current) {
+      setPasswordError("Password saat ini wajib diisi");
+      return;
+    }
     if (passwordForm.new !== passwordForm.confirm) {
-      setPasswordError("Password tidak cocok");
+      setPasswordError("Password baru tidak cocok");
       return;
     }
     if (passwordForm.new.length < 8) {
-      setPasswordError("Minimal 8 karakter");
+      setPasswordError("Password baru minimal 8 karakter");
       return;
     }
     setPasswordSaving(true);
+    let redirected = false;
     try {
       const res = await fetch("/api/profile/password", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          currentPassword: passwordForm.current,
-          newPassword: passwordForm.new,
-        }),
+        body: JSON.stringify(
+          isChangingExisting
+            ? {
+                currentPassword: passwordForm.current,
+                newPassword: passwordForm.new,
+              }
+            : {
+                newPassword: passwordForm.new,
+              },
+        ),
       });
       const data = await res.json();
       if (res.ok) {
-        setPasswordSuccess(true);
         setPasswordForm({ current: "", new: "", confirm: "" });
-        setTimeout(() => {
-          setPasswordSuccess(false);
+        setShowPasswords({ current: false, new: false, confirm: false });
+        if (isChangingExisting) {
+          setPasswordSuccess(true);
+          toast.success("Password berhasil diubah. Silakan login kembali.");
+          await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+          window.dispatchEvent(new CustomEvent("profile:updated"));
+          redirected = true;
+          router.replace("/login");
+          router.refresh();
+        } else {
+          toast.success("Password berhasil dibuat.");
+          setProfile((prev) =>
+            prev ? { ...prev, hasPassword: true } : prev,
+          );
           setShowPasswordForm(false);
-        }, 2500);
+        }
       } else {
-        setPasswordError(data.message || "Gagal mengubah password");
+        setPasswordError(
+          data.message ||
+            (isChangingExisting
+              ? "Gagal mengubah password"
+              : "Gagal membuat password"),
+        );
       }
     } catch {
       setPasswordError("Terjadi kesalahan");
     } finally {
-      setPasswordSaving(false);
+      if (!redirected) {
+        setPasswordSaving(false);
+      }
     }
   };
 
@@ -315,6 +355,7 @@ export default function AdminProfilePage() {
         .slice(0, 2)
     : "A";
   const avatarSrc = uploadPreview || profile?.photo || profile?.google_avatar;
+  const hasPassword = Boolean(profile?.hasPassword);
 
   if (loading) {
     return (
@@ -592,29 +633,32 @@ export default function AdminProfilePage() {
           })}
         </div>
 
-        {/* ── Ganti Password ── */}
-        {Boolean(profile.hasPassword) && (
-          <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
-            <button
-              onClick={() => {
-                setShowPasswordForm((p) => !p);
-                setPasswordError(null);
-              }}
-              className="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 transition-colors group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center">
-                  <KeyRound size={14} className="text-emerald-500" />
-                </div>
-                <div className="text-left">
-                  <p className="text-sm font-bold text-slate-700">
-                    Ubah Password
-                  </p>
-                  <p className="text-xs text-slate-400">
-                    Perbarui keamanan akun admin
-                  </p>
-                </div>
+        {/* ── Buat / Ganti Password ── */}
+        <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+          <button
+            onClick={() => {
+              setShowPasswordForm((p) => !p);
+              setShowPasswords({ current: false, new: false, confirm: false });
+              setPasswordError(null);
+              setPasswordSuccess(false);
+            }}
+            className="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 transition-colors group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center">
+                <KeyRound size={14} className="text-emerald-500" />
               </div>
+              <div className="text-left">
+                <p className="text-sm font-bold text-slate-700">
+                  {hasPassword ? "Ubah Password" : "Buat Password"}
+                </p>
+                <p className="text-xs text-slate-400">
+                  {hasPassword
+                    ? "Perbarui keamanan akun admin"
+                    : "Tambahkan password agar bisa login dengan email"}
+                </p>
+              </div>
+            </div>
               <div
                 className={`transition-transform duration-200 ${showPasswordForm ? "rotate-45" : ""}`}
               >
@@ -631,7 +675,10 @@ export default function AdminProfilePage() {
 
             {showPasswordForm && (
               <div className="px-5 pb-5 border-t border-slate-100 pt-4 space-y-3">
-                {(["current", "new", "confirm"] as const).map((f) => (
+                {(hasPassword
+                  ? (["current", "new", "confirm"] as const)
+                  : (["new", "confirm"] as const)
+                ).map((f) => (
                   <div key={f}>
                     <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">
                       {f === "current"
@@ -640,15 +687,41 @@ export default function AdminProfilePage() {
                           ? "Password Baru"
                           : "Konfirmasi Password"}
                     </label>
-                    <input
-                      type="password"
-                      value={passwordForm[f]}
-                      onChange={(e) =>
-                        setPasswordForm((p) => ({ ...p, [f]: e.target.value }))
-                      }
-                      placeholder={f === "new" ? "Minimal 8 karakter" : ""}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-slate-800 text-sm focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/10 transition-all"
-                    />
+                    <div className="relative">
+                      <input
+                        type={showPasswords[f] ? "text" : "password"}
+                        value={passwordForm[f]}
+                        onChange={(e) =>
+                          setPasswordForm((p) => ({ ...p, [f]: e.target.value }))
+                        }
+                        placeholder={
+                          f === "current"
+                            ? "Masukkan password saat ini"
+                            : f === "new"
+                              ? "Minimal 8 karakter"
+                              : "Ulangi password baru"
+                        }
+                        className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-3 pr-10 py-2.5 text-slate-800 text-sm focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/10 transition-all"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowPasswords((p) => ({ ...p, [f]: !p[f] }))
+                        }
+                        aria-label={
+                          showPasswords[f]
+                            ? "Sembunyikan password"
+                            : "Tampilkan password"
+                        }
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+                      >
+                        {showPasswords[f] ? (
+                          <EyeOff size={16} />
+                        ) : (
+                          <Eye size={16} />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 ))}
 
@@ -672,12 +745,21 @@ export default function AdminProfilePage() {
                     ) : (
                       <Check size={12} />
                     )}
-                    {passwordSaving ? "Menyimpan..." : "Simpan Password"}
+                    {passwordSaving
+                      ? "Menyimpan..."
+                      : hasPassword
+                        ? "Simpan Password"
+                        : "Buat Password"}
                   </button>
                   <button
                     onClick={() => {
                       setShowPasswordForm(false);
                       setPasswordForm({ current: "", new: "", confirm: "" });
+                      setShowPasswords({
+                        current: false,
+                        new: false,
+                        confirm: false,
+                      });
                       setPasswordError(null);
                     }}
                     disabled={passwordSaving}
@@ -688,8 +770,7 @@ export default function AdminProfilePage() {
                 </div>
               </div>
             )}
-          </div>
-        )}
+        </div>
 
         <p className="text-center text-xs text-slate-300 mt-6">
           Klik field untuk edit langsung • Email tidak dapat diubah

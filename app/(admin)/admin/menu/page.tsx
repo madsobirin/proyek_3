@@ -15,6 +15,7 @@ import {
   AlertCircle,
   X,
   CheckCircle,
+  Wallet,
 } from "lucide-react";
 import LayoutAdmin from "@/components/admin/LayoutAdmin";
 import Image from "next/image";
@@ -30,9 +31,15 @@ interface Menu {
   kalori: number;
   target_status: TargetStatus;
   waktu_memasak: number;
+  biaya_per_porsi?: number | null;
   gambar: string;
   dibaca: number;
   created_at: string;
+}
+
+function formatRupiah(value?: number | null) {
+  if (value === null || value === undefined) return "—";
+  return `Rp ${new Intl.NumberFormat("id-ID").format(value)}`;
 }
 
 const STATUS_CONFIG: Record<TargetStatus, { color: string; dot: string }> = {
@@ -361,13 +368,17 @@ export default function MenuPage() {
                       <h3 className="font-bold text-gray-900 text-sm truncate">
                         {item.nama_menu}
                       </h3>
-                      <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-500">
+                      <div className="flex flex-wrap items-center gap-3 mt-1.5 text-xs text-gray-500">
                         <span className="flex items-center gap-1">
                           <Activity className="w-3 h-3" /> {item.kalori} kkal
                         </span>
                         <span className="flex items-center gap-1">
                           <Clock className="w-3 h-3" /> {item.waktu_memasak}{" "}
                           menit
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <Wallet className="w-3 h-3" />{" "}
+                          {formatRupiah(item.biaya_per_porsi)}
                         </span>
                       </div>
                     </div>
@@ -428,6 +439,7 @@ export default function MenuPage() {
                         "Target Status",
                         "Kalori",
                         "Durasi",
+                        "Harga",
                         "Aksi",
                       ].map((h) => (
                         <th
@@ -488,6 +500,12 @@ export default function MenuPage() {
                           <span className="flex items-center gap-1.5">
                             <Clock className="w-3.5 h-3.5 text-gray-400" />
                             {item.waktu_memasak} menit
+                          </span>
+                        </td>
+                        <td className="px-6 py-5 text-sm text-gray-600 whitespace-nowrap">
+                          <span className="flex items-center gap-1.5">
+                            <Wallet className="w-3.5 h-3.5 text-gray-400" />
+                            {formatRupiah(item.biaya_per_porsi)}
                           </span>
                         </td>
                         <td className="px-6 py-5 text-right">

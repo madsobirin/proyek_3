@@ -1,0 +1,423 @@
+{
+  "_meta": {
+    "description": "FitLife.id demo dataset (25 healthy recipes, 10 health & nutrition articles, 5 Indonesian sports facilities).",
+    "demoMarker": "demo-fitlife-v1",
+    "imageSource": "Unsplash (https://unsplash.com/license)"
+  },
+  "menus": [
+    {
+      "nama_menu": "Grilled Chicken Salad",
+      "slug": "grilled-chicken-salad",
+      "deskripsi": "Salad dada ayam panggang berbumbu rempah dengan selada romaine, tomat ceri, mentimun, jagung manis, dan dressing lemon zaitun.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 320 kkal | Protein: 34 g | Karbohidrat: 18 g | Lemak: 12 g | Serat: 5 g\n\nBahan-bahan:\n- 150 g dada ayam fillet tanpa kulit\n- 80 g selada romaine, potong kasar\n- 6 buah tomat ceri, belah dua\n- 50 g mentimun, iris tipis\n- 40 g jagung manis pipil rebus\n- 1 sdm minyak zaitun, 1 sdm air lemon, lada hitam, dan garam secukupnya\n\nCara Membuat:\n1. Lumuri dada ayam dengan minyak zaitun, lada hitam, dan sedikit garam, lalu panggang 6–7 menit tiap sisi hingga matang.\n2. Tata selada, tomat ceri, mentimun, dan jagung di mangkuk.\n3. Iris dada ayam panggang di atas sayuran, lalu siram dressing lemon zaitun sebelum disajikan.",
+      "kalori": 320,
+      "target_status": "Normal",
+      "waktu_memasak": 20,
+      "biaya_per_porsi": 28000,
+      "dibaca": 145,
+      "gambar": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Nasi Merah Ayam Teriyaki",
+      "slug": "nasi-merah-ayam-teriyaki",
+      "deskripsi": "Nasi merah pulen dengan potongan paha atau dada ayam tumis saus teriyaki rendah natrium, brokoli kukus, dan taburan wijen sangrai.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 15 menit\nEstimasi Gizi: 480 kkal | Protein: 32 g | Karbohidrat: 56 g | Lemak: 13 g | Serat: 6 g\n\nBahan-bahan:\n- 150 g nasi merah matang\n- 140 g fillet ayam potong dadu\n- 80 g brokoli kukus\n- 1 sdm kecap asin rendah garam, 1 sdt madu, 1 siung bawang putih cincang, jahe parut\n- 1 sdt biji wijen sangrai\n\nCara Membuat:\n1. Tumis bawang putih dan jahe sebentar, masukkan potongan ayam hingga berubah warna.\n2. Tambahkan campuran kecap asin rendah garam dan madu, masak hingga saus mengental.\n3. Sajikan bersama nasi merah hangat, brokoli kukus, dan taburan wijen.",
+      "kalori": 480,
+      "target_status": "Kurus",
+      "waktu_memasak": 25,
+      "biaya_per_porsi": 32000,
+      "dibaca": 182,
+      "gambar": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Salmon Panggang Lemon",
+      "slug": "salmon-panggang-lemon",
+      "deskripsi": "Fillet salmon panggang dengan perasan jeruk lemon, bawang putih, dan rosemary, ditemani buncis serta kentang panggang.\n\nPorsi: 1 porsi | Kesulitan: Sedang | Persiapan: 10 menit\nEstimasi Gizi: 430 kkal | Protein: 35 g | Karbohidrat: 22 g | Lemak: 22 g | Serat: 4 g\n\nBahan-bahan:\n- 160 g fillet salmon segar\n- 100 g buncis, siangi\n- 100 g kentang baby, belah dua\n- 1/2 buah lemon, 2 siung bawang putih, 1 sdt minyak zaitun, lada hitam\n\nCara Membuat:\n1. Susun salmon, kentang, dan buncis di loyang, lumuri minyak zaitun, bawang putih, lada, dan irisan lemon.\n2. Panggang dalam oven suhu 190°C selama 15–18 menit hingga salmon matang sempurna.\n3. Sajikan hangat dengan perasan lemon segar.",
+      "kalori": 430,
+      "target_status": "Normal",
+      "waktu_memasak": 28,
+      "biaya_per_porsi": 58000,
+      "dibaca": 134,
+      "gambar": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Overnight Oats",
+      "slug": "overnight-oats",
+      "deskripsi": "Sarapan praktis oat gulung yang direndam semalaman dengan susu rendah lemak, biji chia, potongan pisang, dan kayu manis.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 340 kkal | Protein: 14 g | Karbohidrat: 52 g | Lemak: 8 g | Serat: 9 g\n\nBahan-bahan:\n- 50 g rolled oats\n- 150 ml susu rendah lemak atau susu almond\n- 1 sdm chia seed\n- 1/2 buah pisang iris, sedikit kayu manis bubuk, dan 1 sdt madu\n\nCara Membuat:\n1. Campurkan oat, susu, chia seed, dan kayu manis dalam stoples tertutup.\n2. Simpan di kulkas minimal 6 jam atau semalaman.\n3. Tambahkan irisan pisang dan madu saat akan disantap.",
+      "kalori": 340,
+      "target_status": "Normal",
+      "waktu_memasak": 5,
+      "biaya_per_porsi": 18000,
+      "dibaca": 210,
+      "gambar": "https://images.unsplash.com/photo-1517673400267-0251440c45dc?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Smoothie Bowl",
+      "slug": "smoothie-bowl",
+      "deskripsi": "Mangkuk smoothie kental berbahan pisang beku, buah naga atau beri, yogurt plain, dengan topping granola renyah dan kacang almond.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 390 kkal | Protein: 13 g | Karbohidrat: 60 g | Lemak: 11 g | Serat: 8 g\n\nBahan-bahan:\n- 1 buah pisang beku\n- 100 g stroberi atau buah naga merah beku\n- 100 g yogurt plain rendah lemak\n- 25 g granola, 10 g irisan almond\n\nCara Membuat:\n1. Blender pisang beku, buah naga/stroberi, dan yogurt hingga lembut dan kental.\n2. Tuang ke mangkuk, lalu tata granola dan irisan almond di atasnya.",
+      "kalori": 390,
+      "target_status": "Kurus",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 25000,
+      "dibaca": 168,
+      "gambar": "https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Gado-Gado Sehat",
+      "slug": "gado-gado-sehat",
+      "deskripsi": "Sayuran kukus khas Nusantara dengan tahu, tempe panggang, telur rebus, dan bumbu kacang panggang tanpa santan berlebih.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 15 menit\nEstimasi Gizi: 350 kkal | Protein: 18 g | Karbohidrat: 34 g | Lemak: 15 g | Serat: 9 g\n\nBahan-bahan:\n- 100 g bayam, taoge, dan kacang panjang rebus\n- 80 g tahu putih dan 80 g tempe panggang\n- 1 butir telur rebus\n- 2 sdm selai kacang alami, bawang putih, cabai, dan perasan jeruk limau\n\nCara Membuat:\n1. Encerkan selai kacang dengan air hangat, bawang putih halus, cabai, dan sedikit garam.\n2. Tata sayuran rebus, tahu, tempe panggang, dan telur di piring.\n3. Siram bumbu kacang dan beri perasan jeruk limau.",
+      "kalori": 350,
+      "target_status": "Berlebih",
+      "waktu_memasak": 25,
+      "biaya_per_porsi": 20000,
+      "dibaca": 195,
+      "gambar": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Tumis Brokoli Tahu",
+      "slug": "tumis-brokoli-tahu",
+      "deskripsi": "Tumisan cepat brokoli renyah, wortel, dan tahu putih dengan saus tiram ringan serta minyak wijen.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 210 kkal | Protein: 15 g | Karbohidrat: 16 g | Lemak: 9 g | Serat: 6 g\n\nBahan-bahan:\n- 150 g brokoli potong kuntum\n- 120 g tahu putih potong dadu, panggang sebentar\n- 50 g wortel iris tipis\n- 2 siung bawang putih geprek, 1 sdt saus tiram, 1/2 sdt minyak wijen\n\nCara Membuat:\n1. Tumis bawang putih dengan sedikit minyak hingga harum.\n2. Masukkan wortel dan brokoli beserta 2 sdm air, masak 3 menit.\n3. Masukkan tahu dan saus tiram, aduk rata, matikan api lalu beri minyak wijen.",
+      "kalori": 210,
+      "target_status": "Obesitas",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 15000,
+      "dibaca": 152,
+      "gambar": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Sup Ayam Sayur",
+      "slug": "sup-ayam-sayur",
+      "deskripsi": "Sup bening hangat berisi suwiran dada ayam, wortel, kentang, buncis, dan daun seledri yang ringan di perut.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 240 kkal | Protein: 24 g | Karbohidrat: 22 g | Lemak: 6 g | Serat: 4 g\n\nBahan-bahan:\n- 120 g dada ayam tanpa kulit\n- 70 g wortel dan 70 g kentang potong dadu\n- 40 g buncis, 1 batang daun bawang dan seledri\n- 2 siung bawang putih, merica, pala, dan garam secukupnya\n\nCara Membuat:\n1. Rebus dada ayam hingga keluar kaldu, angkat ayam lalu suwir.\n2. Masukkan bawang putih tumis, wortel, dan kentang ke dalam kaldu hingga empuk.\n3. Masukkan buncis, ayam suwir, daun bawang, seledri, dan bumbu; masak sebentar lalu sajikan.",
+      "kalori": 240,
+      "target_status": "Berlebih",
+      "waktu_memasak": 30,
+      "biaya_per_porsi": 22000,
+      "dibaca": 176,
+      "gambar": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Healthy Chicken Wrap",
+      "slug": "healthy-chicken-wrap",
+      "deskripsi": "Tortilla gandum utuh isi ayam panggang, alpukat lembut, daun selada, paprika, dan saus yogurt bawang putih.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 370 kkal | Protein: 30 g | Karbohidrat: 32 g | Lemak: 13 g | Serat: 7 g\n\nBahan-bahan:\n- 1 lembar tortilla gandum utuh\n- 120 g dada ayam panggang iris\n- 1/4 buah alpukat iris\n- 40 g selada dan paprika iris, 2 sdm yogurt plain\n\nCara Membuat:\n1. Oleskan yogurt plain tipis di atas tortilla gandum.\n2. Susun selada, paprika, ayam panggang, dan alpukat di tengah.\n3. Gulung rapat, lalu panggang sebentar di teflon tanpa minyak agar renyah.",
+      "kalori": 370,
+      "target_status": "Normal",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 27000,
+      "dibaca": 161,
+      "gambar": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Banana Oat Pancakes",
+      "slug": "banana-oat-pancakes",
+      "deskripsi": "Pancake lembut bebas tepung terigu dari pisang matang, oat halus, dan telur, cocok untuk sarapan bernutrisi.\n\nPorsi: 1 porsi (3 keping) | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 330 kkal | Protein: 15 g | Karbohidrat: 48 g | Lemak: 9 g | Serat: 6 g\n\nBahan-bahan:\n- 1 buah pisang ambon matang\n- 45 g oat yang dihaluskan\n- 2 butir telur\n- 1/4 sdt kayu manis bubuk dan sedikit ekstrak vanila\n\nCara Membuat:\n1. Haluskan pisang, telur, oat, dan kayu manis hingga tercampur rata.\n2. Tuang adonan ke teflon antilengket dengan api kecil, masak 2 menit per sisi.\n3. Sajikan dengan potongan buah beri atau sedikit madu.",
+      "kalori": 330,
+      "target_status": "Normal",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 16000,
+      "dibaca": 189,
+      "gambar": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Smoothie Pisang Selai Kacang",
+      "slug": "smoothie-pisang-selai-kacang",
+      "deskripsi": "Minuman padat kalori dan protein dari pisang, selai kacang murni, oat, dan susu tinggi protein untuk program naik berat badan.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 510 kkal | Protein: 22 g | Karbohidrat: 58 g | Lemak: 21 g | Serat: 7 g\n\nBahan-bahan:\n- 2 buah pisang matang\n- 2 sdm selai kacang tanpa gula\n- 250 ml susu sapi full cream\n- 30 g rolled oats\n\nCara Membuat:\n1. Masukkan seluruh bahan ke dalam blender.\n2. Haluskan selama 45 detik hingga lembut dan creamy.\n3. Sajikan dingin segera setelah dibuat.",
+      "kalori": 510,
+      "target_status": "Kurus",
+      "waktu_memasak": 5,
+      "biaya_per_porsi": 21000,
+      "dibaca": 142,
+      "gambar": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Omelet Putih Telur Bayam",
+      "slug": "omelet-putih-telur-bayam",
+      "deskripsi": "Omelet tinggi protein rendah lemak dengan bayam segar, jamur kancing, dan paprika merah.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 190 kkal | Protein: 22 g | Karbohidrat: 6 g | Lemak: 8 g | Serat: 3 g\n\nBahan-bahan:\n- 1 butir telur utuh + 3 putih telur\n- 50 g daun bayam segar\n- 40 g jamur kancing iris\n- 1 sdt minyak zaitun, lada, dan garam secukupnya\n\nCara Membuat:\n1. Tumis jamur dan bayam sebentar hingga layu.\n2. Kocok telur dengan lada dan garam, tuang ke atas sayuran.\n3. Masak dengan api kecil hingga matang lalu lipat.",
+      "kalori": 190,
+      "target_status": "Obesitas",
+      "waktu_memasak": 12,
+      "biaya_per_porsi": 17000,
+      "dibaca": 128,
+      "gambar": "https://images.unsplash.com/photo-1510693206972-df098062cb71?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Dada Ayam Panggang Herbal",
+      "slug": "dada-ayam-panggang-herbal",
+      "deskripsi": "Dada ayam tanpa kulit yang dimarinasi rosemary, thyme, bawang putih, dan lemon lalu dipanggang hingga juicy.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 15 menit\nEstimasi Gizi: 260 kkal | Protein: 38 g | Karbohidrat: 4 g | Lemak: 9 g | Serat: 1 g\n\nBahan-bahan:\n- 170 g dada ayam tanpa kulit\n- 2 siung bawang putih cincang, 1/2 sdt rosemary, 1/2 sdt thyme\n- 1 sdm air lemon, 1 sdt minyak zaitun, lada hitam\n\nCara Membuat:\n1. Marinasi ayam dengan semua bumbu minimal 15 menit.\n2. Panggang di oven atau grill pan 7 menit per sisi hingga matang merata.\n3. Diamkan 3 menit sebelum diiris agar sarinya tetap terjaga.",
+      "kalori": 260,
+      "target_status": "Berlebih",
+      "waktu_memasak": 25,
+      "biaya_per_porsi": 26000,
+      "dibaca": 164,
+      "gambar": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Salad Tuna Timun",
+      "slug": "salad-tuna-timun",
+      "deskripsi": "Perpaduan ikan tuna dalam air, potongan timun renyah, tomat, bawang merah, dan perasan jeruk nipis yang segar.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 185 kkal | Protein: 26 g | Karbohidrat: 8 g | Lemak: 5 g | Serat: 3 g\n\nBahan-bahan:\n- 120 g tuna kaleng dalam air, tiriskan\n- 80 g timun potong dadu\n- 60 g tomat potong dadu, 2 sdm bawang merah iris\n- 1 sdm air jeruk nipis dan lada hitam\n\nCara Membuat:\n1. Campurkan tuna, timun, tomat, dan bawang merah dalam mangkuk.\n2. Tambahkan air jeruk nipis dan lada hitam, aduk rata lalu sajikan.",
+      "kalori": 185,
+      "target_status": "Obesitas",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 24000,
+      "dibaca": 119,
+      "gambar": "https://images.unsplash.com/photo-1529059997568-3d847b1154f0?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Ikan Kukus Jahe Lemon",
+      "slug": "ikan-kukus-jahe-lemon",
+      "deskripsi": "Fillet ikan dori atau kakap kukus dengan irisan jahe, serai, daun bawang, dan kuah kecap asin ringan.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 205 kkal | Protein: 29 g | Karbohidrat: 5 g | Lemak: 7 g | Serat: 1 g\n\nBahan-bahan:\n- 160 g fillet ikan kakap atau dori\n- 3 cm jahe iris korek api, 1 batang daun bawang\n- 1 sdm air lemon, 1 sdm kecap asin rendah natrium\n\nCara Membuat:\n1. Letakkan ikan di piring tahan panas, taburi jahe dan perasan lemon.\n2. Kukus selama 12 menit hingga daging ikan empuk.\n3. Siram kecap asin dan taburi daun bawang iris.",
+      "kalori": 205,
+      "target_status": "Obesitas",
+      "waktu_memasak": 20,
+      "biaya_per_porsi": 31000,
+      "dibaca": 137,
+      "gambar": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Green Detox Smoothie",
+      "slug": "green-detox-smoothie",
+      "deskripsi": "Smoothie hijau rendah kalori dari bayam muda, apel hijau, mentimun, jahe, dan air kelapa muda alami.\n\nPorsi: 1 gelas | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 120 kkal | Protein: 3 g | Karbohidrat: 26 g | Lemak: 1 g | Serat: 5 g\n\nBahan-bahan:\n- 40 g bayam muda segar\n- 1 buah apel hijau potong dadu\n- 60 g mentimun, 1 cm jahe\n- 200 ml air kelapa murni tanpa gula\n\nCara Membuat:\n1. Cuci bersih seluruh sayuran dan buah.\n2. Blender bersama air kelapa dan es batu hingga halus, langsung nikmati.",
+      "kalori": 120,
+      "target_status": "Obesitas",
+      "waktu_memasak": 5,
+      "biaya_per_porsi": 15000,
+      "dibaca": 112,
+      "gambar": "https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Pepes Tahu Kemangi",
+      "slug": "pepes-tahu-kemangi",
+      "deskripsi": "Pepes tradisional tahu putih dan jamur tiram berbumbu kunyit, kemiri, dan daun kemangi wangi tanpa minyak goreng.\n\nPorsi: 2 bungkus | Kesulitan: Sedang | Persiapan: 15 menit\nEstimasi Gizi: 165 kkal | Protein: 14 g | Karbohidrat: 9 g | Lemak: 8 g | Serat: 3 g\n\nBahan-bahan:\n- 150 g tahu putih hancurkan kasar\n- 60 g jamur tiram suwir, 1 ikat daun kemangi\n- Bumbu halus: bawang merah, bawang putih, kunyit, kemiri sangrai\n- Daun pisang untuk membungkus\n\nCara Membuat:\n1. Campur tahu, jamur, kemangi, dan bumbu halus.\n2. Bungkus dengan daun pisang lalu kukus selama 25 menit.\n3. Panggang sebentar di teflon agar aroma daun pisang keluar.",
+      "kalori": 165,
+      "target_status": "Obesitas",
+      "waktu_memasak": 35,
+      "biaya_per_porsi": 12000,
+      "dibaca": 149,
+      "gambar": "https://images.unsplash.com/photo-1574484284002-952d92456975?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Beef Bowl Nasi Merah",
+      "slug": "beef-bowl-nasi-merah",
+      "deskripsi": "Daging sapi has dalam iris tipis tumis bawang bombay di atas nasi merah hangat, dilengkapi edamame dan telur setengah matang.\n\nPorsi: 1 porsi | Kesulitan: Sedang | Persiapan: 15 menit\nEstimasi Gizi: 540 kkal | Protein: 36 g | Karbohidrat: 52 g | Lemak: 20 g | Serat: 5 g\n\nBahan-bahan:\n- 150 g nasi merah matang\n- 130 g daging sapi has dalam iris tipis\n- 1/2 bawang bombay iris, 50 g edamame kupas\n- 1 butir telur rebus 6 menit, 1 sdm kecap asin manis rendah gula\n\nCara Membuat:\n1. Tumis bawang bombay hingga harum, masukkan irisan daging dan kecap asin.\n2. Masak cepat 3–4 menit agar daging tetap empuk.\n3. Tata di atas nasi merah bersama edamame dan telur.",
+      "kalori": 540,
+      "target_status": "Kurus",
+      "waktu_memasak": 25,
+      "biaya_per_porsi": 42000,
+      "dibaca": 173,
+      "gambar": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Sate Dada Ayam Bumbu Kacang Ringan",
+      "slug": "sate-dada-ayam-bumbu-kacang-ringan",
+      "deskripsi": "Tusukan dada ayam panggang teflon dengan saus kacang sangrai encer, irisan bawang merah, dan tomat segar.\n\nPorsi: 1 porsi (8 tusuk) | Kesulitan: Sedang | Persiapan: 20 menit\nEstimasi Gizi: 310 kkal | Protein: 33 g | Karbohidrat: 16 g | Lemak: 12 g | Serat: 3 g\n\nBahan-bahan:\n- 150 g dada ayam potong dadu\n- 1,5 sdm selai kacang alami, 1 sdt kecap manis, bawang merah iris\n- Tomat dan mentimun secukupnya\n\nCara Membuat:\n1. Tusuk potongan dada ayam, panggang di grill pan hingga matang.\n2. Campurkan selai kacang dengan air hangat dan kecap manis.\n3. Sajikan sate dengan siraman bumbu kacang dan acar segar.",
+      "kalori": 310,
+      "target_status": "Berlebih",
+      "waktu_memasak": 30,
+      "biaya_per_porsi": 25000,
+      "dibaca": 158,
+      "gambar": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Avocado Toast Telur Rebus",
+      "slug": "avocado-toast-telur-rebus",
+      "deskripsi": "Roti gandum utuh panggang dengan olesan alpukat tumbuk, telur rebus iris, dan taburan biji wijen serta lada hitam.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 360 kkal | Protein: 15 g | Karbohidrat: 30 g | Lemak: 20 g | Serat: 8 g\n\nBahan-bahan:\n- 2 lembar roti gandum utuh panggang\n- 1/2 buah alpukat matang, haluskan dengan perasan lemon\n- 1 butir telur rebus iris\n- Lada hitam dan wijen secukupnya\n\nCara Membuat:\n1. Oleskan alpukat halus di atas roti gandum panggang.\n2. Letakkan irisan telur rebus di atasnya, taburi lada hitam dan wijen.",
+      "kalori": 360,
+      "target_status": "Normal",
+      "waktu_memasak": 10,
+      "biaya_per_porsi": 22000,
+      "dibaca": 179,
+      "gambar": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Pasta Gandum Saus Pesto Ayam",
+      "slug": "pasta-gandum-saus-pesto-ayam",
+      "deskripsi": "Spaghetti gandum utuh berkalori seimbang dengan saus pesto kemangi segar, kacang pinus atau almond, dan potongan dada ayam.\n\nPorsi: 1 porsi | Kesulitan: Sedang | Persiapan: 10 menit\nEstimasi Gizi: 520 kkal | Protein: 34 g | Karbohidrat: 54 g | Lemak: 18 g | Serat: 7 g\n\nBahan-bahan:\n- 80 g pasta gandum utuh (berat kering)\n- 120 g dada ayam panggang potong dadu\n- 2 sdm saus pesto kemangi, 5 buah tomat ceri\n\nCara Membuat:\n1. Rebus pasta gandum hingga al dente, sisakan 2 sdm air rebusan.\n2. Aduk pasta hangat bersama saus pesto, air rebusan, dada ayam, dan tomat ceri.",
+      "kalori": 520,
+      "target_status": "Kurus",
+      "waktu_memasak": 20,
+      "biaya_per_porsi": 35000,
+      "dibaca": 131,
+      "gambar": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "French Toast Roti Gandum Madu",
+      "slug": "french-toast-roti-gandum-madu",
+      "deskripsi": "Roti gandum utuh celup telur susu kayu manis yang dipanggang di teflon, disajikan dengan pisang dan madu murni.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 5 menit\nEstimasi Gizi: 450 kkal | Protein: 17 g | Karbohidrat: 62 g | Lemak: 14 g | Serat: 6 g\n\nBahan-bahan:\n- 2 lembar roti gandum utuh tebal\n- 1 butir telur, 60 ml susu cair, sejumput kayu manis\n- 1 buah pisang iris, 1 sdt madu murni\n\nCara Membuat:\n1. Kocok telur, susu, dan kayu manis; celupkan roti gandum.\n2. Panggang di teflon dengan sedikit mentega tawar hingga kecokelatan.\n3. Sajikan dengan irisan pisang dan madu.",
+      "kalori": 450,
+      "target_status": "Kurus",
+      "waktu_memasak": 12,
+      "biaya_per_porsi": 19000,
+      "dibaca": 116,
+      "gambar": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Quinoa Bowl Edamame Alpukat",
+      "slug": "quinoa-bowl-edamame-alpukat",
+      "deskripsi": "Mangkuk gizi lengkap berisi quinoa kukus, edamame, wortel serut, alpukat, dan perasan jeruk lemon.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 380 kkal | Protein: 16 g | Karbohidrat: 44 g | Lemak: 15 g | Serat: 10 g\n\nBahan-bahan:\n- 120 g quinoa matang\n- 60 g edamame kupas rebus\n- 50 g wortel serut, 1/4 buah alpukat iris\n- 1 sdm perasan lemon dan 1 sdt minyak wijen\n\nCara Membuat:\n1. Susun quinoa hangat di mangkuk sebagai dasar.\n2. Tata edamame, wortel, dan alpukat di atasnya, lalu siram lemon dan minyak wijen.",
+      "kalori": 380,
+      "target_status": "Normal",
+      "waktu_memasak": 20,
+      "biaya_per_porsi": 34000,
+      "dibaca": 124,
+      "gambar": "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Tumis Tempe Kacang Panjang",
+      "slug": "tumis-tempe-kacang-panjang",
+      "deskripsi": "Masakan rumahan Indonesia rendah minyak berisi tempe potong dadu dan kacang panjang renyah berbumbu bawang dan cabai merah.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 250 kkal | Protein: 16 g | Karbohidrat: 22 g | Lemak: 11 g | Serat: 6 g\n\nBahan-bahan:\n- 120 g tempe potong dadu, kukus atau air-fry sebentar\n- 100 g kacang panjang potong 3 cm\n- 2 siung bawang merah, 2 siung bawang putih, 1 cabai merah iris\n- 1 sdt kecap manis dan 1 sdt minyak untuk menumis\n\nCara Membuat:\n1. Tumis bawang merah, bawang putih, dan cabai hingga harum.\n2. Masukkan kacang panjang dan sedikit air, masak 3 menit.\n3. Masukkan tempe dan kecap manis, aduk rata lalu sajikan.",
+      "kalori": 250,
+      "target_status": "Berlebih",
+      "waktu_memasak": 15,
+      "biaya_per_porsi": 12000,
+      "dibaca": 166,
+      "gambar": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "nama_menu": "Capcay Kuah Ayam Sayur",
+      "slug": "capcay-kuah-ayam-sayur",
+      "deskripsi": "Tumis kuah aneka sayuran (kembang kol, sawi, wortel, jagung muda) dengan potongan dada ayam yang mengenyangkan namun rendah kalori.\n\nPorsi: 1 porsi | Kesulitan: Mudah | Persiapan: 10 menit\nEstimasi Gizi: 230 kkal | Protein: 22 g | Karbohidrat: 20 g | Lemak: 7 g | Serat: 6 g\n\nBahan-bahan:\n- 100 g dada ayam iris tipis\n- 150 g campuran kembang kol, sawi hijau, wortel, dan jagung muda\n- 2 siung bawang putih cincang, 1 sdt saus tiram, 150 ml kaldu ayam\n\nCara Membuat:\n1. Tumis bawang putih, masukkan irisan dada ayam hingga matang.\n2. Tuang kaldu ayam, masukkan wortel dan kembang kol terlebih dahulu.\n3. Tambahkan sawi, jagung muda, dan saus tiram, masak 2 menit lalu angkat.",
+      "kalori": 230,
+      "target_status": "Berlebih",
+      "waktu_memasak": 20,
+      "biaya_per_porsi": 20000,
+      "dibaca": 141,
+      "gambar": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&auto=format&fit=crop&q=80"
+    }
+  ],
+  "artikels": [
+    {
+      "judul": "Manfaat Protein untuk Otot dan Pemulihan Tubuh",
+      "slug": "manfaat-protein-untuk-otot",
+      "kategori": "Nutrisi",
+      "penulis": "Ahli Gizi FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Protein membangun dan memperbaiki jaringan otot setelah aktivitas fisik serta menjaga rasa kenyang lebih lama. Estimasi waktu baca: 4 menit.</p><h2>Mengapa Otot Membutuhkan Protein?</h2><p>Setiap kali Anda berolahraga, terutama latihan beban, serat otot mengalami robekan mikroskopis. Tubuh memanfaatkan asam amino dari protein untuk memperbaiki dan memperkuat serat otot melalui proses sintesis protein otot.</p><h2>Berapa Kebutuhan Protein Harian?</h2><ul><li><strong>Aktivitas ringan:</strong> 0,8–1,0 gram per kg berat badan per hari.</li><li><strong>Rutin berolahraga atau membentuk otot:</strong> 1,4–2,0 gram per kg berat badan per hari.</li></ul><h3>Sumber Protein Mudah Ditemukan</h3><p>Kombinasikan protein hewani (dada ayam, telur, ikan, yogurt plain) dan nabati (tempe, tahu, edamame, kacang-kacangan) agar profil asam amino dan seratnya seimbang.</p>",
+      "gambar": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "dibaca": 340
+    },
+    {
+      "judul": "Cara Menghitung Kebutuhan Kalori Harian dengan Tepat",
+      "slug": "cara-menghitung-kebutuhan-kalori",
+      "kategori": "Diet",
+      "penulis": "Dr. Nutritionist FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Mengetahui BMR dan TDEE membantu Anda menentukan target kalori untuk menjaga, menurunkan, atau menaikkan berat badan. Estimasi waktu baca: 5 menit.</p><h2>Langkah 1: Hitung Basal Metabolic Rate (BMR)</h2><p>BMR adalah energi minimum yang dibakar tubuh saat istirahat total. Rumus Mifflin-St Jeor yang umum dipakai:</p><ul><li><strong>Pria:</strong> (10 × berat kg) + (6,25 × tinggi cm) − (5 × usia) + 5</li><li><strong>Wanita:</strong> (10 × berat kg) + (6,25 × tinggi cm) − (5 × usia) − 161</li></ul><h2>Langkah 2: Kalikan dengan Faktor Aktivitas (TDEE)</h2><p>Kalikan BMR dengan faktor aktivitas: 1,2 (jarang bergerak), 1,375 (olahraga 1–3 hari/minggu), 1,55 (olahraga 3–5 hari/minggu), atau 1,725 (sangat aktif).</p><h3>Menentukan Target</h3><p>Untuk menurunkan berat badan secara aman, kurangi 300–500 kkal dari TDEE. Untuk menaikkan berat badan, tambah 300–400 kkal dengan asupan protein cukup.</p>",
+      "gambar": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 412
+    },
+    {
+      "judul": "Pentingnya Minum Air Putih untuk Metabolisme dan Konsentrasi",
+      "slug": "pentingnya-minum-air-putih",
+      "kategori": "Kesehatan",
+      "penulis": "Tim FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Kekurangan cairan ringan dapat menurunkan fokus, energi, dan mengganggu pemulihan tubuh. Estimasi waktu baca: 4 menit.</p><h2>Peran Air dalam Tubuh</h2><p>Sekitar 60% tubuh manusia terdiri dari air yang berperan mengatur suhu tubuh, melumasi sendi, mengangkut nutrisi ke sel, dan membantu kerja ginjal membuang sisa metabolisme.</p><h2>Tanda Tubuh Kurang Cairan</h2><ul><li>Urin berwarna kuning pekat.</li><li>Mudah lelah, pusing ringan, dan sulit berkonsentrasi.</li><li>Bibir terasa kering saat beraktivitas.</li></ul><h3>Target Harian Praktis</h3><p>Kebutuhan rata-rata orang dewasa berkisar 30–35 ml per kilogram berat badan per hari, atau sekitar 2 liter, dan bertambah saat cuaca panas atau setelah berkeringat.</p>",
+      "gambar": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 287
+    },
+    {
+      "judul": "Tips Diet Sehat untuk Pemula Tanpa Menyiksa Diri",
+      "slug": "tips-diet-sehat-untuk-pemula",
+      "kategori": "Diet",
+      "penulis": "Tim FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Diet berkelanjutan bertumpu pada kebiasaan makan seimbang dan porsi terukur, bukan menahan lapar secara ekstrem. Estimasi waktu baca: 5 menit.</p><h2>Mulai dari Perubahan Kecil</h2><p>Mengganti minuman manis dengan air putih atau teh tawar sudah memangkas ratusan kalori kosong setiap minggu tanpa membuat tubuh terasa tertekan.</p><h2>Terapkan Metode Isi Piringku</h2><ul><li>1/2 piring berisi sayuran dan buah beragam warna.</li><li>1/4 piring berisi protein rendah lemak (ikan, ayam, telur, tahu, tempe).</li><li>1/4 piring berisi karbohidrat kompleks (nasi merah, kentang, oat).</li></ul><h3>Fokus Konsistensi</h3><p>Penurunan berat badan sehat berkisar 0,5–1 kg per minggu. Tidur cukup dan aktivitas fisik ringan seperti jalan kaki 30 menit membantu hasil bertahan lama.</p>",
+      "gambar": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=800&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "dibaca": 395
+    },
+    {
+      "judul": "Cara Menjaga Metabolisme Tubuh Tetap Optimal",
+      "slug": "cara-menjaga-metabolisme-tubuh",
+      "kategori": "Kesehatan",
+      "penulis": "Ahli Gizi FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Massa otot, kecukupan protein, tidur teratur, dan hidrasi adalah kunci menjaga laju metabolisme basal tubuh. Estimasi waktu baca: 4 menit.</p><h2>Apa yang Memengaruhi Metabolisme?</h2><p>Metabolisme dipengaruhi oleh usia, komposisi otot, tingkat aktivitas harian, dan kualitas tidur. Semakin besar massa otot, semakin tinggi pembakaran energi bahkan saat beristirahat.</p><h2>Kebiasaan Pendukung Metabolisme</h2><ul><li><strong>Latihan kekuatan 2–3 kali seminggu</strong> untuk mempertahankan massa otot.</li><li><strong>Cukup protein di setiap waktu makan</strong> karena efek termik makanan protein lebih tinggi dibanding lemak dan karbohidrat.</li><li><strong>Hindari defisit kalori terlalu ekstrem</strong> agar tubuh tidak beradaptasi menurunkan pengeluaran energi.</li></ul>",
+      "gambar": "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 264
+    },
+    {
+      "judul": "Manfaat Olahraga Rutin bagi Jantung, Otot, dan Mood",
+      "slug": "manfaat-olahraga-rutin",
+      "kategori": "Olahraga",
+      "penulis": "Coach FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Aktivitas fisik teratur minimal 150 menit per minggu menurunkan risiko penyakit kardiovaskular dan memperbaiki suasana hati. Estimasi waktu baca: 4 menit.</p><h2>Manfaat Fisik dan Mental</h2><p>Olahraga memperkuat otot jantung, meningkatkan sensitivitas insulin, menjaga kepadatan tulang, dan merangsang pelepasan endorfin yang membantu meredakan stres harian.</p><h2>Pola Latihan Seimbang untuk Pemula</h2><ul><li><strong>Kardio intensitas sedang:</strong> jalan cepat, bersepeda, atau berenang 30 menit × 5 hari.</li><li><strong>Latihan kekuatan:</strong> push-up, squat, plank, atau latihan beban 2 hari seminggu.</li></ul><h3>Kunci Bertahan Lama</h3><p>Pilih jenis olahraga yang Anda nikmati dan mulai dari durasi pendek agar tubuh beradaptasi tanpa cedera.</p>",
+      "gambar": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 318
+    },
+    {
+      "judul": "Panduan Makan Sebelum Olahraga agar Energi Maksimal",
+      "slug": "panduan-makan-sebelum-olahraga",
+      "kategori": "Olahraga",
+      "penulis": "Coach FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Memilih kombinasi karbohidrat dan protein pada waktu yang tepat sebelum latihan mencegah lemas dan mual. Estimasi waktu baca: 4 menit.</p><h2>Mengatur Waktu Makan Pre-Workout</h2><p>Jika makan berat, beri jeda 2–3 jam sebelum olahraga agar pencernaan tidak terganggu saat aliran darah berpindah ke otot.</p><h2>Pilihan Menu Berdasarkan Waktu</h2><ul><li><strong>2–3 jam sebelum latihan:</strong> nasi merah, dada ayam panggang, dan sayuran kukus.</li><li><strong>30–60 menit sebelum latihan:</strong> 1 buah pisang, roti gandum dengan selai kacang tipis, atau smoothie ringan.</li></ul><h3>Jangan Lupa Hidrasi</h3><p>Minum 300–500 ml air putih 1–2 jam sebelum mulai berolahraga untuk menjaga performa tetap stabil.</p>",
+      "gambar": "https://images.unsplash.com/photo-1554284126-aa88f22d8b74?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 229
+    },
+    {
+      "judul": "Cara Membaca Label Nutrisi Kemasan dengan Cermat",
+      "slug": "cara-membaca-label-nutrisi",
+      "kategori": "Nutrisi",
+      "penulis": "Ahli Gizi FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Memahami takaran saji, jumlah sajian per kemasan, gula tambahan, dan natrium membantu Anda memilih produk lebih sehat. Estimasi waktu baca: 5 menit.</p><h2>1. Cek Takaran Saji Terlebih Dahulu</h2><p>Angka kalori dan zat gizi pada tabel Informasi Nilai Gizi berlaku untuk <strong>satu takaran saji</strong>, bukan seluruh isi kemasan. Jika satu bungkus berisi 3 sajian dan Anda menghabiskannya, kalikan seluruh nilai dengan 3.</p><h2>2. Perhatikan Gula, Natrium, dan Lemak Jenuh</h2><ul><li>Batasi konsumsi gula tambahan dan perhatikan nama lain seperti sirup jagung tinggi fruktosa atau dekstrosa pada daftar komposisi.</li><li>Pilih produk dengan serat dan protein lebih tinggi untuk rasa kenyang lebih baik.</li></ul>",
+      "gambar": "https://images.unsplash.com/photo-1543352634-a1c51d9f1fa7?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 305
+    },
+    {
+      "judul": "Pentingnya Tidur untuk Kesehatan dan Pengaturan Berat Badan",
+      "slug": "pentingnya-tidur-untuk-kesehatan",
+      "kategori": "Kesehatan",
+      "penulis": "Tim FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Tidur 7–9 jam per malam menjaga keseimbangan hormon lapar, mempercepat pemulihan otot, dan memperkuat imunitas. Estimasi waktu baca: 4 menit.</p><h2>Dampak Kurang Tidur pada Pola Makan</h2><p>Kurang tidur meningkatkan hormon ghrelin (pemicu lapar) dan menurunkan leptin (pemberi sinyal kenyang), sehingga keinginan makan makanan tinggi gula dan lemak ikut meningkat keesokan harinya.</p><h2>Kebiasaan Tidur Lebih Berkualitas</h2><ul><li>Tetapkan jam tidur dan bangun yang konsisten setiap hari.</li><li>Kurangi paparan layar ponsel 45–60 menit sebelum tidur.</li><li>Hindari minuman berkafein di sore dan malam hari.</li></ul>",
+      "gambar": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 274
+    },
+    {
+      "judul": "Mengenal Makronutrien: Karbohidrat, Protein, dan Lemak",
+      "slug": "mengenal-makronutrien",
+      "kategori": "Nutrisi",
+      "penulis": "Dr. Nutritionist FitLife",
+      "isi": "<p><strong>Ringkasan:</strong> Karbohidrat, protein, dan lemak adalah tiga sumber energi utama dengan fungsi spesifik yang saling melengkapi. Estimasi waktu baca: 5 menit.</p><h2>1. Karbohidrat (4 kkal/gram)</h2><p>Sumber energi utama otak dan otot. Utamakan karbohidrat kompleks seperti nasi merah, oat, ubi, dan kacang-kacangan yang kaya serat.</p><h2>2. Protein (4 kkal/gram)</h2><p>Berfungsi membangun jaringan tubuh, enzim, dan hormon. Penting hadir di setiap waktu makan untuk menjaga massa otot.</p><h2>3. Lemak Sehat (9 kkal/gram)</h2><p>Membantu penyerapan vitamin A, D, E, K serta mendukung fungsi hormon. Pilih sumber lemak tak jenuh seperti alpukat, ikan berlemak, kacang almond, dan minyak zaitun.</p>",
+      "gambar": "https://images.unsplash.com/photo-1490818387583-1baba5e638af?w=800&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "dibaca": 356
+    }
+  ],
+  "lokasi_olahraga": [
+    {
+      "name": "Gelora Bung Karno (GBK) — Area Jogging & Ring Road",
+      "category": "low_impact",
+      "address": "Jl. Pintu Satu Senayan, Gelora, Kecamatan Tanah Abang, Kota Jakarta Pusat, DKI Jakarta 10270",
+      "latitude": -6.218574,
+      "longitude": 106.801781
+    },
+    {
+      "name": "GOR Soemantri Brodjonegoro",
+      "category": "lapangan",
+      "address": "Jl. H. R. Rasuna Said Kav. C-22, Karet Kuningan, Kecamatan Setiabudi, Kota Jakarta Selatan, DKI Jakarta 12940",
+      "latitude": -6.220263,
+      "longitude": 106.832329
+    },
+    {
+      "name": "Stadion Manahan Solo — Lintasan & Fasilitas Olahraga",
+      "category": "lapangan",
+      "address": "Jl. Adi Sucipto No.1, Manahan, Kecamatan Banjarsari, Kota Surakarta, Jawa Tengah 57139",
+      "latitude": -7.555794,
+      "longitude": 110.806579
+    },
+    {
+      "name": "GOR Pajajaran Bandung",
+      "category": "lapangan",
+      "address": "Jl. Pajajaran No.37C, Pasir Kaliki, Kecamatan Cicendo, Kota Bandung, Jawa Barat 40171",
+      "latitude": -6.906168,
+      "longitude": 107.600044
+    },
+    {
+      "name": "FitLife Demo Fitness Hub — Area Kuningan (Data Demo)",
+      "category": "gym",
+      "address": "Kawasan Kuningan, Kecamatan Setiabudi, Kota Jakarta Selatan, DKI Jakarta (Data Demo)",
+      "latitude": -6.2241,
+      "longitude": 106.8286
+    }
+  ]
+}
