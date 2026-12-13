@@ -13,9 +13,9 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const { currentPassword, newPassword } = body;
 
-    if (!currentPassword || !newPassword) {
+    if (!newPassword) {
       return NextResponse.json(
-        { message: "Password lama dan baru wajib diisi" },
+        { message: "Password baru wajib diisi" },
         { status: 400 },
       );
     }
@@ -39,21 +39,24 @@ export async function PATCH(request: Request) {
       );
     }
 
-    // User Google login tidak punya password
-    if (!user.password) {
-      return NextResponse.json(
-        { message: "Akun Google tidak bisa mengubah password" },
-        { status: 400 },
-      );
-    }
+    const isCreatingPassword = !user.password;
 
-    // Verifikasi password lama
-    const isValid = await bcrypt.compare(currentPassword, user.password);
-    if (!isValid) {
-      return NextResponse.json(
-        { message: "Password saat ini tidak sesuai" },
-        { status: 400 },
-      );
+    if (!isCreatingPassword) {
+      if (!currentPassword) {
+        return NextResponse.json(
+          { message: "Password lama dan baru wajib diisi" },
+          { status: 400 },
+        );
+      }
+
+      // Verifikasi password lama
+      const isValid = await bcrypt.compare(currentPassword, user.password!);
+      if (!isValid) {
+        return NextResponse.json(
+          { message: "Password saat ini tidak sesuai" },
+          { status: 400 },
+        );
+      }
     }
 
     // Hash password baru
@@ -64,7 +67,12 @@ export async function PATCH(request: Request) {
       data: { password: hashedPassword },
     });
 
-    return NextResponse.json({ message: "Password berhasil diubah" });
+    return NextResponse.json({
+      message: isCreatingPassword
+        ? "Password berhasil dibuat"
+        : "Password berhasil diubah",
+      created: isCreatingPassword,
+    });
   } catch (error) {
     console.error("CHANGE_PASSWORD_ERROR:", error);
     return NextResponse.json(

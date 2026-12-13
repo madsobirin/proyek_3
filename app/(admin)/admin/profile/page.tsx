@@ -38,7 +38,7 @@ type ProfileData = {
   google_avatar: string | null;
   created_at: string | null;
   last_login_at: string | null;
-  password?: string | null;
+  hasPassword?: boolean;
 };
 
 type EditableField = {
@@ -593,7 +593,7 @@ export default function AdminProfilePage() {
         </div>
 
         {/* ── Ganti Password ── */}
-        {profile.password !== null && (
+        {Boolean(profile.hasPassword) && (
           <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
             <button
               onClick={() => {

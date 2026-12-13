@@ -35,7 +35,12 @@ export async function GET(request: Request) {
     );
   }
 
-  return NextResponse.json({ user }, { status: 200 });
+  const { password, ...profile } = user;
+
+  return NextResponse.json(
+    { user: { ...profile, hasPassword: Boolean(password) } },
+    { status: 200 },
+  );
 }
 
 export async function PATCH(request: Request) {
@@ -82,8 +87,16 @@ export async function PATCH(request: Request) {
       height: true,
       photo: true,
       google_avatar: true,
+      created_at: true,
+      last_login_at: true,
+      password: true,
     },
   });
 
-  return NextResponse.json({ message: "Profil diperbarui", user: updated });
+  const { password, ...profile } = updated;
+
+  return NextResponse.json({
+    message: "Profil diperbarui",
+    user: { ...profile, hasPassword: Boolean(password) },
+  });
 }
