@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { toast } from "sonner";
 import {
   User,
   Mail,
@@ -21,6 +22,8 @@ import {
   Camera,
   Upload,
   KeyRound,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 type ProfileData = {
@@ -37,7 +40,7 @@ type ProfileData = {
   google_avatar: string | null;
   created_at: string | null;
   last_login_at: string | null;
-  password?: string | null;
+  hasPassword?: boolean;
 };
 
 type EditableField = {
@@ -138,6 +141,11 @@ export default function ProfilePage() {
     current: "",
     new: "",
     confirm: "",
+  });
+  const [showPasswords, setShowPasswords] = useState({
+    current: false,
+    new: false,
+    confirm: false,
   });
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
@@ -284,6 +292,11 @@ export default function ProfilePage() {
   // ── Password change ──
   const handlePasswordChange = async () => {
     setPasswordError(null);
+    const isChangingExisting = Boolean(profile?.hasPassword);
+    if (isChangingExisting && !passwordForm.current) {
+      setPasswordError("Password saat ini wajib diisi");
+      return;
+    }
     if (passwordForm.new !== passwordForm.confirm) {
       setPasswordError("Password baru tidak cocok");
       return;
@@ -293,30 +306,55 @@ export default function ProfilePage() {
       return;
     }
     setPasswordSaving(true);
+    let redirected = false;
     try {
       const res = await fetch("/api/profile/password", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          currentPassword: passwordForm.current,
-          newPassword: passwordForm.new,
-        }),
+        body: JSON.stringify(
+          isChangingExisting
+            ? {
+                currentPassword: passwordForm.current,
+                newPassword: passwordForm.new,
+              }
+            : {
+                newPassword: passwordForm.new,
+              },
+        ),
       });
       const data = await res.json();
       if (res.ok) {
-        setPasswordSuccess(true);
         setPasswordForm({ current: "", new: "", confirm: "" });
-        setTimeout(() => {
-          setPasswordSuccess(false);
+        setShowPasswords({ current: false, new: false, confirm: false });
+        if (isChangingExisting) {
+          setPasswordSuccess(true);
+          toast.success("Password berhasil diubah. Silakan login kembali.");
+          await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+          window.dispatchEvent(new CustomEvent("profile:updated"));
+          redirected = true;
+          router.replace("/login");
+          router.refresh();
+        } else {
+          toast.success("Password berhasil dibuat.");
+          setProfile((prev) =>
+            prev ? { ...prev, hasPassword: true } : prev,
+          );
           setShowPasswordForm(false);
-        }, 2500);
+        }
       } else {
-        setPasswordError(data.message || "Gagal mengubah password");
+        setPasswordError(
+          data.message ||
+            (isChangingExisting
+              ? "Gagal mengubah password"
+              : "Gagal membuat password"),
+        );
       }
     } catch {
       setPasswordError("Terjadi kesalahan");
     } finally {
-      setPasswordSaving(false);
+      if (!redirected) {
+        setPasswordSaving(false);
+      }
     }
   };
 
@@ -378,8 +416,7 @@ export default function ProfilePage() {
   const currentAvatar =
     uploadPreview || profile?.photo || profile?.google_avatar;
   // Apakah user punya password (bukan pure Google login)
-  const hasPassword =
-    profile?.password !== null && profile?.password !== undefined;
+  const hasPassword = Boolean(profile?.hasPassword);
 
   if (loading) {
     return (
@@ -711,66 +748,72 @@ export default function ProfilePage() {
           })}
         </div>
 
-        {/* ── Ganti Password (hanya untuk akun manual, bukan pure Google) ── */}
-        {hasPassword && (
-          <div
-            className="rounded-2xl border border-card-border bg-card-dark overflow-hidden mb-6"
-            style={{
-              opacity: mounted ? 1 : 0,
-              transition: "opacity 0.8s ease 0.5s",
+        {/* ── Buat / Ubah Password ── */}
+        <div
+          className="rounded-2xl border border-card-border bg-card-dark overflow-hidden mb-6"
+          style={{
+            opacity: mounted ? 1 : 0,
+            transition: "opacity 0.8s ease 0.5s",
+          }}
+        >
+          <button
+            onClick={() => {
+              setShowPasswordForm((p) => !p);
+              setShowPasswords({ current: false, new: false, confirm: false });
+              setPasswordError(null);
+              setPasswordSuccess(false);
             }}
+            className="w-full flex items-center justify-between px-5 py-4 text-left group hover:bg-background-base/30 transition-colors"
           >
-            <button
-              onClick={() => {
-                setShowPasswordForm((p) => !p);
-                setPasswordError(null);
-                setPasswordSuccess(false);
-              }}
-              className="w-full flex items-center justify-between px-5 py-4 text-left group hover:bg-background-base/30 transition-colors"
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                <KeyRound size={15} className="text-primary" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-text-light">
+                  {hasPassword ? "Ubah Password" : "Buat Password"}
+                </p>
+                <p className="text-xs text-text-muted">
+                  {hasPassword
+                    ? "Perbarui password akun kamu"
+                    : "Tambahkan password agar bisa login dengan email"}
+                </p>
+              </div>
+            </div>
+            <div
+              className={`transition-transform duration-200 ${showPasswordForm ? "rotate-45" : ""}`}
             >
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-                  <KeyRound size={15} className="text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-text-light">
-                    Ubah Password
-                  </p>
-                  <p className="text-xs text-text-muted">
-                    Perbarui password akun kamu
-                  </p>
-                </div>
-              </div>
-              <div
-                className={`transition-transform duration-200 ${showPasswordForm ? "rotate-45" : ""}`}
-              >
-                <X
+              <X
+                size={16}
+                className={`text-text-muted transition-opacity ${showPasswordForm ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
+              />
+              {!showPasswordForm && (
+                <Edit3
                   size={16}
-                  className={`text-text-muted transition-opacity ${showPasswordForm ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`}
+                  className="text-text-muted -mt-4 group-hover:text-primary transition-colors"
                 />
-                {!showPasswordForm && (
-                  <Edit3
-                    size={16}
-                    className="text-text-muted -mt-4 group-hover:text-primary transition-colors"
-                  />
-                )}
-              </div>
-            </button>
+              )}
+            </div>
+          </button>
 
-            {showPasswordForm && (
-              <div className="px-5 pb-5 border-t border-card-border pt-4 space-y-3">
-                {["current", "new", "confirm"].map((f) => (
-                  <div key={f}>
-                    <label className="text-xs font-bold text-text-muted uppercase tracking-widest block mb-1.5">
-                      {f === "current"
-                        ? "Password Saat Ini"
-                        : f === "new"
-                          ? "Password Baru"
-                          : "Konfirmasi Password Baru"}
-                    </label>
+          {showPasswordForm && (
+            <div className="px-5 pb-5 border-t border-card-border pt-4 space-y-3">
+              {(hasPassword
+                ? (["current", "new", "confirm"] as const)
+                : (["new", "confirm"] as const)
+              ).map((f) => (
+                <div key={f}>
+                  <label className="text-xs font-bold text-text-muted uppercase tracking-widest block mb-1.5">
+                    {f === "current"
+                      ? "Password Saat Ini"
+                      : f === "new"
+                        ? "Password Baru"
+                        : "Konfirmasi Password Baru"}
+                  </label>
+                  <div className="relative">
                     <input
-                      type="password"
-                      value={passwordForm[f as keyof typeof passwordForm]}
+                      type={showPasswords[f] ? "text" : "password"}
+                      value={passwordForm[f]}
                       onChange={(e) =>
                         setPasswordForm((p) => ({ ...p, [f]: e.target.value }))
                       }
@@ -781,49 +824,76 @@ export default function ProfilePage() {
                             ? "Minimal 8 karakter"
                             : "Ulangi password baru"
                       }
-                      className="w-full bg-background-base border border-card-border rounded-xl px-4 py-2.5 text-text-light text-sm placeholder:text-text-muted/50 focus:outline-none focus:border-primary/50 focus:shadow-[0_0_0_3px_rgba(0,255,127,0.06)] transition-all"
+                      className="w-full bg-background-base border border-card-border rounded-xl pl-4 pr-10 py-2.5 text-text-light text-sm placeholder:text-text-muted/50 focus:outline-none focus:border-primary/50 focus:shadow-[0_0_0_3px_rgba(0,255,127,0.06)] transition-all"
                     />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setShowPasswords((p) => ({ ...p, [f]: !p[f] }))
+                      }
+                      aria-label={
+                        showPasswords[f]
+                          ? "Sembunyikan password"
+                          : "Tampilkan password"
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-light transition-colors"
+                    >
+                      {showPasswords[f] ? (
+                        <EyeOff size={16} />
+                      ) : (
+                        <Eye size={16} />
+                      )}
+                    </button>
                   </div>
-                ))}
-
-                {passwordError && (
-                  <p className="text-red-400 text-xs">{passwordError}</p>
-                )}
-                {passwordSuccess && (
-                  <p className="text-primary text-xs flex items-center gap-1.5 font-semibold">
-                    <Check size={13} /> Password berhasil diubah!
-                  </p>
-                )}
-
-                <div className="flex gap-2 pt-1">
-                  <button
-                    onClick={handlePasswordChange}
-                    disabled={passwordSaving}
-                    className="flex items-center gap-1.5 px-5 py-2 bg-primary text-background-dark rounded-lg text-xs font-bold hover:bg-primary-hover transition-all disabled:opacity-50 shadow-[0_0_12px_rgba(0,255,127,0.2)]"
-                  >
-                    {passwordSaving ? (
-                      <Loader2 size={12} className="animate-spin" />
-                    ) : (
-                      <Check size={12} />
-                    )}
-                    {passwordSaving ? "Menyimpan..." : "Simpan Password"}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setShowPasswordForm(false);
-                      setPasswordForm({ current: "", new: "", confirm: "" });
-                      setPasswordError(null);
-                    }}
-                    disabled={passwordSaving}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-background-base border border-card-border text-text-muted rounded-lg text-xs font-bold hover:text-text-light transition-all"
-                  >
-                    <X size={12} /> Batal
-                  </button>
                 </div>
+              ))}
+
+              {passwordError && (
+                <p className="text-red-400 text-xs">{passwordError}</p>
+              )}
+              {passwordSuccess && (
+                <p className="text-primary text-xs flex items-center gap-1.5 font-semibold">
+                  <Check size={13} /> Password berhasil diubah!
+                </p>
+              )}
+
+              <div className="flex gap-2 pt-1">
+                <button
+                  onClick={handlePasswordChange}
+                  disabled={passwordSaving}
+                  className="flex items-center gap-1.5 px-5 py-2 bg-primary text-background-dark rounded-lg text-xs font-bold hover:bg-primary-hover transition-all disabled:opacity-50 shadow-[0_0_12px_rgba(0,255,127,0.2)]"
+                >
+                  {passwordSaving ? (
+                    <Loader2 size={12} className="animate-spin" />
+                  ) : (
+                    <Check size={12} />
+                  )}
+                  {passwordSaving
+                    ? "Menyimpan..."
+                    : hasPassword
+                      ? "Simpan Password"
+                      : "Buat Password"}
+                </button>
+                <button
+                  onClick={() => {
+                    setShowPasswordForm(false);
+                    setPasswordForm({ current: "", new: "", confirm: "" });
+                    setShowPasswords({
+                      current: false,
+                      new: false,
+                      confirm: false,
+                    });
+                    setPasswordError(null);
+                  }}
+                  disabled={passwordSaving}
+                  className="flex items-center gap-1.5 px-4 py-2 bg-background-base border border-card-border text-text-muted rounded-lg text-xs font-bold hover:text-text-light transition-all"
+                >
+                  <X size={12} /> Batal
+                </button>
               </div>
-            )}
-          </div>
-        )}
+            </div>
+          )}
+        </div>
 
         <div
           className="text-center text-xs text-text-muted/50"

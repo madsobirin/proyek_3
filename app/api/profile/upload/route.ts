@@ -70,11 +70,19 @@ export async function POST(request: Request) {
         height: true,
         photo: true,
         google_avatar: true,
+        created_at: true,
+        last_login_at: true,
+        password: true,
       },
     });
 
+    const { password, ...profile } = updated;
+
     return NextResponse.json(
-      { message: "Foto berhasil diupload", user: updated },
+      {
+        message: "Foto berhasil diupload",
+        user: { ...profile, hasPassword: Boolean(password) },
+      },
       { status: 200 },
     );
   } catch (error) {
