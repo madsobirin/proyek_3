@@ -94,7 +94,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-primary shrink-0" />
-                <span>Jakarta, Indonesia</span>
+                <span>Indramayu, Indonesia</span>
               </li>
             </ul>
           </div>
