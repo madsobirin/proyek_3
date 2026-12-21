@@ -203,28 +203,34 @@ function GuestState() {
 
         <hr className="my-8 border-0 border-t border-card-border" />
 
-        <div className="flex flex-wrap items-center justify-between gap-5">
-          <div className="flex max-w-[38ch] flex-col gap-1">
-            <h3 className="text-[0.9375rem] font-semibold text-text-light">
-              Belum punya aplikasi FitLife?
-            </h3>
-            <p className="text-[0.8125rem] leading-normal text-text-muted">
-              Scan barcode kemasan makanan lewat kamera ponsel Android dan
-              simpan riwayatnya otomatis.
-            </p>
-          </div>
-          <a
-            href={FITLIFE_APK_URL}
-            download
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-[0.625rem] border border-card-border bg-background-dark px-[1.125rem] py-[0.625rem] text-[0.8125rem] font-semibold text-text-light transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            <Download size={15} aria-hidden="true" />
-            <span>Unduh APK Android</span>
-          </a>
-        </div>
+        <ApkDownloadSection />
       </div>
     </section>
+  );
+}
+
+function ApkDownloadSection() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-5 text-left">
+      <div className="flex max-w-[38ch] flex-col gap-1">
+        <h3 className="text-[0.9375rem] font-semibold text-text-light">
+          Belum punya aplikasi FitLife?
+        </h3>
+        <p className="text-[0.8125rem] leading-normal text-text-muted">
+          Scan barcode kemasan makanan lewat kamera ponsel Android dan
+          simpan riwayatnya otomatis.
+        </p>
+      </div>
+      <a
+        href={FITLIFE_APK_URL}
+        download
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 whitespace-nowrap rounded-[0.625rem] border border-card-border bg-background-dark px-[1.125rem] py-[0.625rem] text-[0.8125rem] font-semibold text-text-light transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      >
+        <Download size={15} aria-hidden="true" />
+        <span>Unduh APK Android</span>
+      </a>
+    </div>
   );
 }
 
@@ -280,6 +286,8 @@ function AuthenticatedHistory({
           Buka aplikasi FitLife di ponsel Anda, pindai produk makanan pertama,
           lalu simpan hasilnya ke riwayat akun ini.
         </p>
+        <hr className="my-8 border-0 border-t border-card-border" />
+        <ApkDownloadSection />
       </section>
     );
   }
